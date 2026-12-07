@@ -1,0 +1,3287 @@
+[
+  {
+    "emoji": "😀",
+    "name": "grinning face",
+    "keywords": [
+      "grinning",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😁",
+    "name": "grinning face with smiling eyes",
+    "keywords": [
+      "grinning",
+      "face",
+      "with",
+      "smiling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😂",
+    "name": "face with tears of joy",
+    "keywords": [
+      "face",
+      "with",
+      "tears",
+      "of",
+      "joy"
+    ]
+  },
+  {
+    "emoji": "😃",
+    "name": "smiling face with open mouth",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "open",
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "😄",
+    "name": "smiling face with open mouth and smiling eyes",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "open",
+      "mouth",
+      "and",
+      "smiling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😅",
+    "name": "smiling face with open mouth and cold sweat",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "open",
+      "mouth",
+      "and",
+      "cold",
+      "sweat"
+    ]
+  },
+  {
+    "emoji": "😆",
+    "name": "smiling face with open mouth and tightly-closed eyes",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "open",
+      "mouth",
+      "and",
+      "tightly-closed",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😇",
+    "name": "smiling face with halo",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "halo"
+    ]
+  },
+  {
+    "emoji": "😈",
+    "name": "smiling face with horns",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "horns"
+    ]
+  },
+  {
+    "emoji": "😉",
+    "name": "winking face",
+    "keywords": [
+      "winking",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😊",
+    "name": "smiling face with smiling eyes",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "smiling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😋",
+    "name": "face savouring delicious food",
+    "keywords": [
+      "face",
+      "savouring",
+      "delicious",
+      "food"
+    ]
+  },
+  {
+    "emoji": "😌",
+    "name": "relieved face",
+    "keywords": [
+      "relieved",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😍",
+    "name": "smiling face with heart-shaped eyes",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "heart-shaped",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😎",
+    "name": "smiling face with sunglasses",
+    "keywords": [
+      "smiling",
+      "face",
+      "with",
+      "sunglasses"
+    ]
+  },
+  {
+    "emoji": "😏",
+    "name": "smirking face",
+    "keywords": [
+      "smirking",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😐",
+    "name": "neutral face",
+    "keywords": [
+      "neutral",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😑",
+    "name": "expressionless face",
+    "keywords": [
+      "expressionless",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😒",
+    "name": "unamused face",
+    "keywords": [
+      "unamused",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😓",
+    "name": "face with cold sweat",
+    "keywords": [
+      "face",
+      "with",
+      "cold",
+      "sweat"
+    ]
+  },
+  {
+    "emoji": "😔",
+    "name": "pensive face",
+    "keywords": [
+      "pensive",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😕",
+    "name": "confused face",
+    "keywords": [
+      "confused",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😖",
+    "name": "confounded face",
+    "keywords": [
+      "confounded",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😗",
+    "name": "kissing face",
+    "keywords": [
+      "kissing",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😘",
+    "name": "face throwing a kiss",
+    "keywords": [
+      "face",
+      "throwing",
+      "a",
+      "kiss"
+    ]
+  },
+  {
+    "emoji": "😙",
+    "name": "kissing face with smiling eyes",
+    "keywords": [
+      "kissing",
+      "face",
+      "with",
+      "smiling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😚",
+    "name": "kissing face with closed eyes",
+    "keywords": [
+      "kissing",
+      "face",
+      "with",
+      "closed",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😛",
+    "name": "face with stuck-out tongue",
+    "keywords": [
+      "face",
+      "with",
+      "stuck-out",
+      "tongue"
+    ]
+  },
+  {
+    "emoji": "😜",
+    "name": "face with stuck-out tongue and winking eye",
+    "keywords": [
+      "face",
+      "with",
+      "stuck-out",
+      "tongue",
+      "and",
+      "winking",
+      "eye"
+    ]
+  },
+  {
+    "emoji": "😝",
+    "name": "face with stuck-out tongue and tightly-closed eyes",
+    "keywords": [
+      "face",
+      "with",
+      "stuck-out",
+      "tongue",
+      "and",
+      "tightly-closed",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😞",
+    "name": "disappointed face",
+    "keywords": [
+      "disappointed",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😟",
+    "name": "worried face",
+    "keywords": [
+      "worried",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😠",
+    "name": "angry face",
+    "keywords": [
+      "angry",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😡",
+    "name": "pouting face",
+    "keywords": [
+      "pouting",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😢",
+    "name": "crying face",
+    "keywords": [
+      "crying",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😣",
+    "name": "persevering face",
+    "keywords": [
+      "persevering",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😤",
+    "name": "face with look of triumph",
+    "keywords": [
+      "face",
+      "with",
+      "look",
+      "of",
+      "triumph"
+    ]
+  },
+  {
+    "emoji": "😥",
+    "name": "disappointed but relieved face",
+    "keywords": [
+      "disappointed",
+      "but",
+      "relieved",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😦",
+    "name": "frowning face with open mouth",
+    "keywords": [
+      "frowning",
+      "face",
+      "with",
+      "open",
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "😧",
+    "name": "anguished face",
+    "keywords": [
+      "anguished",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😨",
+    "name": "fearful face",
+    "keywords": [
+      "fearful",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😩",
+    "name": "weary face",
+    "keywords": [
+      "weary",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😪",
+    "name": "sleepy face",
+    "keywords": [
+      "sleepy",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😫",
+    "name": "tired face",
+    "keywords": [
+      "tired",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😬",
+    "name": "grimacing face",
+    "keywords": [
+      "grimacing",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😭",
+    "name": "loudly crying face",
+    "keywords": [
+      "loudly",
+      "crying",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😮",
+    "name": "face with open mouth",
+    "keywords": [
+      "face",
+      "with",
+      "open",
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "😯",
+    "name": "hushed face",
+    "keywords": [
+      "hushed",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😰",
+    "name": "face with open mouth and cold sweat",
+    "keywords": [
+      "face",
+      "with",
+      "open",
+      "mouth",
+      "and",
+      "cold",
+      "sweat"
+    ]
+  },
+  {
+    "emoji": "😱",
+    "name": "face screaming in fear",
+    "keywords": [
+      "face",
+      "screaming",
+      "in",
+      "fear"
+    ]
+  },
+  {
+    "emoji": "😲",
+    "name": "astonished face",
+    "keywords": [
+      "astonished",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😳",
+    "name": "flushed face",
+    "keywords": [
+      "flushed",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😴",
+    "name": "sleeping face",
+    "keywords": [
+      "sleeping",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😵",
+    "name": "dizzy face",
+    "keywords": [
+      "dizzy",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😶",
+    "name": "face without mouth",
+    "keywords": [
+      "face",
+      "without",
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "😷",
+    "name": "face with medical mask",
+    "keywords": [
+      "face",
+      "with",
+      "medical",
+      "mask"
+    ]
+  },
+  {
+    "emoji": "😸",
+    "name": "grinning cat face with smiling eyes",
+    "keywords": [
+      "grinning",
+      "cat",
+      "face",
+      "with",
+      "smiling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😹",
+    "name": "cat face with tears of joy",
+    "keywords": [
+      "cat",
+      "face",
+      "with",
+      "tears",
+      "of",
+      "joy"
+    ]
+  },
+  {
+    "emoji": "😺",
+    "name": "smiling cat face with open mouth",
+    "keywords": [
+      "smiling",
+      "cat",
+      "face",
+      "with",
+      "open",
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "😻",
+    "name": "smiling cat face with heart-shaped eyes",
+    "keywords": [
+      "smiling",
+      "cat",
+      "face",
+      "with",
+      "heart-shaped",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😼",
+    "name": "cat face with wry smile",
+    "keywords": [
+      "cat",
+      "face",
+      "with",
+      "wry",
+      "smile"
+    ]
+  },
+  {
+    "emoji": "😽",
+    "name": "kissing cat face with closed eyes",
+    "keywords": [
+      "kissing",
+      "cat",
+      "face",
+      "with",
+      "closed",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "😾",
+    "name": "pouting cat face",
+    "keywords": [
+      "pouting",
+      "cat",
+      "face"
+    ]
+  },
+  {
+    "emoji": "😿",
+    "name": "crying cat face",
+    "keywords": [
+      "crying",
+      "cat",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙀",
+    "name": "weary cat face",
+    "keywords": [
+      "weary",
+      "cat",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙁",
+    "name": "slightly frowning face",
+    "keywords": [
+      "slightly",
+      "frowning",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙂",
+    "name": "slightly smiling face",
+    "keywords": [
+      "slightly",
+      "smiling",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙃",
+    "name": "upside-down face",
+    "keywords": [
+      "upside-down",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙄",
+    "name": "face with rolling eyes",
+    "keywords": [
+      "face",
+      "with",
+      "rolling",
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "🙅",
+    "name": "face with no good gesture",
+    "keywords": [
+      "face",
+      "with",
+      "no",
+      "good",
+      "gesture"
+    ]
+  },
+  {
+    "emoji": "🙆",
+    "name": "face with ok gesture",
+    "keywords": [
+      "face",
+      "with",
+      "ok",
+      "gesture"
+    ]
+  },
+  {
+    "emoji": "🙇",
+    "name": "person bowing deeply",
+    "keywords": [
+      "person",
+      "bowing",
+      "deeply"
+    ]
+  },
+  {
+    "emoji": "🙈",
+    "name": "see-no-evil monkey",
+    "keywords": [
+      "see-no-evil",
+      "monkey"
+    ]
+  },
+  {
+    "emoji": "🙉",
+    "name": "hear-no-evil monkey",
+    "keywords": [
+      "hear-no-evil",
+      "monkey"
+    ]
+  },
+  {
+    "emoji": "🙊",
+    "name": "speak-no-evil monkey",
+    "keywords": [
+      "speak-no-evil",
+      "monkey"
+    ]
+  },
+  {
+    "emoji": "🙋",
+    "name": "happy person raising one hand",
+    "keywords": [
+      "happy",
+      "person",
+      "raising",
+      "one",
+      "hand"
+    ]
+  },
+  {
+    "emoji": "🙌",
+    "name": "person raising both hands in celebration",
+    "keywords": [
+      "person",
+      "raising",
+      "both",
+      "hands",
+      "in",
+      "celebration"
+    ]
+  },
+  {
+    "emoji": "🙍",
+    "name": "person frowning",
+    "keywords": [
+      "person",
+      "frowning"
+    ]
+  },
+  {
+    "emoji": "🙎",
+    "name": "person with pouting face",
+    "keywords": [
+      "person",
+      "with",
+      "pouting",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🙏",
+    "name": "person with folded hands",
+    "keywords": [
+      "person",
+      "with",
+      "folded",
+      "hands"
+    ]
+  },
+  {
+    "emoji": "🌀",
+    "name": "cyclone",
+    "keywords": [
+      "cyclone"
+    ]
+  },
+  {
+    "emoji": "🌁",
+    "name": "foggy",
+    "keywords": [
+      "foggy"
+    ]
+  },
+  {
+    "emoji": "🌂",
+    "name": "closed umbrella",
+    "keywords": [
+      "closed",
+      "umbrella"
+    ]
+  },
+  {
+    "emoji": "🌃",
+    "name": "night with stars",
+    "keywords": [
+      "night",
+      "with",
+      "stars"
+    ]
+  },
+  {
+    "emoji": "🌄",
+    "name": "sunrise over mountains",
+    "keywords": [
+      "sunrise",
+      "over",
+      "mountains"
+    ]
+  },
+  {
+    "emoji": "🌅",
+    "name": "sunrise",
+    "keywords": [
+      "sunrise"
+    ]
+  },
+  {
+    "emoji": "🌆",
+    "name": "cityscape at dusk",
+    "keywords": [
+      "cityscape",
+      "at",
+      "dusk"
+    ]
+  },
+  {
+    "emoji": "🌇",
+    "name": "sunset over buildings",
+    "keywords": [
+      "sunset",
+      "over",
+      "buildings"
+    ]
+  },
+  {
+    "emoji": "🌈",
+    "name": "rainbow",
+    "keywords": [
+      "rainbow"
+    ]
+  },
+  {
+    "emoji": "🌉",
+    "name": "bridge at night",
+    "keywords": [
+      "bridge",
+      "at",
+      "night"
+    ]
+  },
+  {
+    "emoji": "🌊",
+    "name": "water wave",
+    "keywords": [
+      "water",
+      "wave"
+    ]
+  },
+  {
+    "emoji": "🌋",
+    "name": "volcano",
+    "keywords": [
+      "volcano"
+    ]
+  },
+  {
+    "emoji": "🌌",
+    "name": "milky way",
+    "keywords": [
+      "milky",
+      "way"
+    ]
+  },
+  {
+    "emoji": "🌍",
+    "name": "earth globe europe-africa",
+    "keywords": [
+      "earth",
+      "globe",
+      "europe-africa"
+    ]
+  },
+  {
+    "emoji": "🌎",
+    "name": "earth globe americas",
+    "keywords": [
+      "earth",
+      "globe",
+      "americas"
+    ]
+  },
+  {
+    "emoji": "🌏",
+    "name": "earth globe asia-australia",
+    "keywords": [
+      "earth",
+      "globe",
+      "asia-australia"
+    ]
+  },
+  {
+    "emoji": "🌐",
+    "name": "globe with meridians",
+    "keywords": [
+      "globe",
+      "with",
+      "meridians"
+    ]
+  },
+  {
+    "emoji": "🌑",
+    "name": "new moon symbol",
+    "keywords": [
+      "new",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌒",
+    "name": "waxing crescent moon symbol",
+    "keywords": [
+      "waxing",
+      "crescent",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌓",
+    "name": "first quarter moon symbol",
+    "keywords": [
+      "first",
+      "quarter",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌔",
+    "name": "waxing gibbous moon symbol",
+    "keywords": [
+      "waxing",
+      "gibbous",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌕",
+    "name": "full moon symbol",
+    "keywords": [
+      "full",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌖",
+    "name": "waning gibbous moon symbol",
+    "keywords": [
+      "waning",
+      "gibbous",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌗",
+    "name": "last quarter moon symbol",
+    "keywords": [
+      "last",
+      "quarter",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌘",
+    "name": "waning crescent moon symbol",
+    "keywords": [
+      "waning",
+      "crescent",
+      "moon",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🌙",
+    "name": "crescent moon",
+    "keywords": [
+      "crescent",
+      "moon"
+    ]
+  },
+  {
+    "emoji": "🌚",
+    "name": "new moon with face",
+    "keywords": [
+      "new",
+      "moon",
+      "with",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌛",
+    "name": "first quarter moon with face",
+    "keywords": [
+      "first",
+      "quarter",
+      "moon",
+      "with",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌜",
+    "name": "last quarter moon with face",
+    "keywords": [
+      "last",
+      "quarter",
+      "moon",
+      "with",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌝",
+    "name": "full moon with face",
+    "keywords": [
+      "full",
+      "moon",
+      "with",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌞",
+    "name": "sun with face",
+    "keywords": [
+      "sun",
+      "with",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌟",
+    "name": "glowing star",
+    "keywords": [
+      "glowing",
+      "star"
+    ]
+  },
+  {
+    "emoji": "🌠",
+    "name": "shooting star",
+    "keywords": [
+      "shooting",
+      "star"
+    ]
+  },
+  {
+    "emoji": "🌡",
+    "name": "thermometer",
+    "keywords": [
+      "thermometer"
+    ]
+  },
+  {
+    "emoji": "🌢",
+    "name": "black droplet",
+    "keywords": [
+      "black",
+      "droplet"
+    ]
+  },
+  {
+    "emoji": "🌣",
+    "name": "white sun",
+    "keywords": [
+      "white",
+      "sun"
+    ]
+  },
+  {
+    "emoji": "🌤",
+    "name": "white sun with small cloud",
+    "keywords": [
+      "white",
+      "sun",
+      "with",
+      "small",
+      "cloud"
+    ]
+  },
+  {
+    "emoji": "🌥",
+    "name": "white sun behind cloud",
+    "keywords": [
+      "white",
+      "sun",
+      "behind",
+      "cloud"
+    ]
+  },
+  {
+    "emoji": "🌦",
+    "name": "white sun behind cloud with rain",
+    "keywords": [
+      "white",
+      "sun",
+      "behind",
+      "cloud",
+      "with",
+      "rain"
+    ]
+  },
+  {
+    "emoji": "🌧",
+    "name": "cloud with rain",
+    "keywords": [
+      "cloud",
+      "with",
+      "rain"
+    ]
+  },
+  {
+    "emoji": "🌨",
+    "name": "cloud with snow",
+    "keywords": [
+      "cloud",
+      "with",
+      "snow"
+    ]
+  },
+  {
+    "emoji": "🌩",
+    "name": "cloud with lightning",
+    "keywords": [
+      "cloud",
+      "with",
+      "lightning"
+    ]
+  },
+  {
+    "emoji": "🌪",
+    "name": "cloud with tornado",
+    "keywords": [
+      "cloud",
+      "with",
+      "tornado"
+    ]
+  },
+  {
+    "emoji": "🌫",
+    "name": "fog",
+    "keywords": [
+      "fog"
+    ]
+  },
+  {
+    "emoji": "🌬",
+    "name": "wind blowing face",
+    "keywords": [
+      "wind",
+      "blowing",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🌭",
+    "name": "hot dog",
+    "keywords": [
+      "hot",
+      "dog"
+    ]
+  },
+  {
+    "emoji": "🌮",
+    "name": "taco",
+    "keywords": [
+      "taco"
+    ]
+  },
+  {
+    "emoji": "🌯",
+    "name": "burrito",
+    "keywords": [
+      "burrito"
+    ]
+  },
+  {
+    "emoji": "🌰",
+    "name": "chestnut",
+    "keywords": [
+      "chestnut"
+    ]
+  },
+  {
+    "emoji": "🌱",
+    "name": "seedling",
+    "keywords": [
+      "seedling"
+    ]
+  },
+  {
+    "emoji": "🌲",
+    "name": "evergreen tree",
+    "keywords": [
+      "evergreen",
+      "tree"
+    ]
+  },
+  {
+    "emoji": "🌳",
+    "name": "deciduous tree",
+    "keywords": [
+      "deciduous",
+      "tree"
+    ]
+  },
+  {
+    "emoji": "🌴",
+    "name": "palm tree",
+    "keywords": [
+      "palm",
+      "tree"
+    ]
+  },
+  {
+    "emoji": "🌵",
+    "name": "cactus",
+    "keywords": [
+      "cactus"
+    ]
+  },
+  {
+    "emoji": "🌶",
+    "name": "hot pepper",
+    "keywords": [
+      "hot",
+      "pepper"
+    ]
+  },
+  {
+    "emoji": "🌷",
+    "name": "tulip",
+    "keywords": [
+      "tulip"
+    ]
+  },
+  {
+    "emoji": "🌸",
+    "name": "cherry blossom",
+    "keywords": [
+      "cherry",
+      "blossom"
+    ]
+  },
+  {
+    "emoji": "🌹",
+    "name": "rose",
+    "keywords": [
+      "rose"
+    ]
+  },
+  {
+    "emoji": "🌺",
+    "name": "hibiscus",
+    "keywords": [
+      "hibiscus"
+    ]
+  },
+  {
+    "emoji": "🌻",
+    "name": "sunflower",
+    "keywords": [
+      "sunflower"
+    ]
+  },
+  {
+    "emoji": "🌼",
+    "name": "blossom",
+    "keywords": [
+      "blossom"
+    ]
+  },
+  {
+    "emoji": "🌽",
+    "name": "ear of maize",
+    "keywords": [
+      "ear",
+      "of",
+      "maize"
+    ]
+  },
+  {
+    "emoji": "🌾",
+    "name": "ear of rice",
+    "keywords": [
+      "ear",
+      "of",
+      "rice"
+    ]
+  },
+  {
+    "emoji": "🌿",
+    "name": "herb",
+    "keywords": [
+      "herb"
+    ]
+  },
+  {
+    "emoji": "🍀",
+    "name": "four leaf clover",
+    "keywords": [
+      "four",
+      "leaf",
+      "clover"
+    ]
+  },
+  {
+    "emoji": "🍁",
+    "name": "maple leaf",
+    "keywords": [
+      "maple",
+      "leaf"
+    ]
+  },
+  {
+    "emoji": "🍂",
+    "name": "fallen leaf",
+    "keywords": [
+      "fallen",
+      "leaf"
+    ]
+  },
+  {
+    "emoji": "🍃",
+    "name": "leaf fluttering in wind",
+    "keywords": [
+      "leaf",
+      "fluttering",
+      "in",
+      "wind"
+    ]
+  },
+  {
+    "emoji": "🍄",
+    "name": "mushroom",
+    "keywords": [
+      "mushroom"
+    ]
+  },
+  {
+    "emoji": "🍅",
+    "name": "tomato",
+    "keywords": [
+      "tomato"
+    ]
+  },
+  {
+    "emoji": "🍆",
+    "name": "aubergine",
+    "keywords": [
+      "aubergine"
+    ]
+  },
+  {
+    "emoji": "🍇",
+    "name": "grapes",
+    "keywords": [
+      "grapes"
+    ]
+  },
+  {
+    "emoji": "🍈",
+    "name": "melon",
+    "keywords": [
+      "melon"
+    ]
+  },
+  {
+    "emoji": "🍉",
+    "name": "watermelon",
+    "keywords": [
+      "watermelon"
+    ]
+  },
+  {
+    "emoji": "🍊",
+    "name": "tangerine",
+    "keywords": [
+      "tangerine"
+    ]
+  },
+  {
+    "emoji": "🍋",
+    "name": "lemon",
+    "keywords": [
+      "lemon"
+    ]
+  },
+  {
+    "emoji": "🍌",
+    "name": "banana",
+    "keywords": [
+      "banana"
+    ]
+  },
+  {
+    "emoji": "🍍",
+    "name": "pineapple",
+    "keywords": [
+      "pineapple"
+    ]
+  },
+  {
+    "emoji": "🍎",
+    "name": "red apple",
+    "keywords": [
+      "red",
+      "apple"
+    ]
+  },
+  {
+    "emoji": "🍏",
+    "name": "green apple",
+    "keywords": [
+      "green",
+      "apple"
+    ]
+  },
+  {
+    "emoji": "🍐",
+    "name": "pear",
+    "keywords": [
+      "pear"
+    ]
+  },
+  {
+    "emoji": "🍑",
+    "name": "peach",
+    "keywords": [
+      "peach"
+    ]
+  },
+  {
+    "emoji": "🍒",
+    "name": "cherries",
+    "keywords": [
+      "cherries"
+    ]
+  },
+  {
+    "emoji": "🍓",
+    "name": "strawberry",
+    "keywords": [
+      "strawberry"
+    ]
+  },
+  {
+    "emoji": "🍔",
+    "name": "hamburger",
+    "keywords": [
+      "hamburger"
+    ]
+  },
+  {
+    "emoji": "🍕",
+    "name": "slice of pizza",
+    "keywords": [
+      "slice",
+      "of",
+      "pizza"
+    ]
+  },
+  {
+    "emoji": "🍖",
+    "name": "meat on bone",
+    "keywords": [
+      "meat",
+      "on",
+      "bone"
+    ]
+  },
+  {
+    "emoji": "🍗",
+    "name": "poultry leg",
+    "keywords": [
+      "poultry",
+      "leg"
+    ]
+  },
+  {
+    "emoji": "🍘",
+    "name": "rice cracker",
+    "keywords": [
+      "rice",
+      "cracker"
+    ]
+  },
+  {
+    "emoji": "🍙",
+    "name": "rice ball",
+    "keywords": [
+      "rice",
+      "ball"
+    ]
+  },
+  {
+    "emoji": "🍚",
+    "name": "cooked rice",
+    "keywords": [
+      "cooked",
+      "rice"
+    ]
+  },
+  {
+    "emoji": "🍛",
+    "name": "curry and rice",
+    "keywords": [
+      "curry",
+      "and",
+      "rice"
+    ]
+  },
+  {
+    "emoji": "🍜",
+    "name": "steaming bowl",
+    "keywords": [
+      "steaming",
+      "bowl"
+    ]
+  },
+  {
+    "emoji": "🍝",
+    "name": "spaghetti",
+    "keywords": [
+      "spaghetti"
+    ]
+  },
+  {
+    "emoji": "🍞",
+    "name": "bread",
+    "keywords": [
+      "bread"
+    ]
+  },
+  {
+    "emoji": "🍟",
+    "name": "french fries",
+    "keywords": [
+      "french",
+      "fries"
+    ]
+  },
+  {
+    "emoji": "🍠",
+    "name": "roasted sweet potato",
+    "keywords": [
+      "roasted",
+      "sweet",
+      "potato"
+    ]
+  },
+  {
+    "emoji": "🍡",
+    "name": "dango",
+    "keywords": [
+      "dango"
+    ]
+  },
+  {
+    "emoji": "🍢",
+    "name": "oden",
+    "keywords": [
+      "oden"
+    ]
+  },
+  {
+    "emoji": "🍣",
+    "name": "sushi",
+    "keywords": [
+      "sushi"
+    ]
+  },
+  {
+    "emoji": "🍤",
+    "name": "fried shrimp",
+    "keywords": [
+      "fried",
+      "shrimp"
+    ]
+  },
+  {
+    "emoji": "🍥",
+    "name": "fish cake with swirl design",
+    "keywords": [
+      "fish",
+      "cake",
+      "with",
+      "swirl",
+      "design"
+    ]
+  },
+  {
+    "emoji": "🍦",
+    "name": "soft ice cream",
+    "keywords": [
+      "soft",
+      "ice",
+      "cream"
+    ]
+  },
+  {
+    "emoji": "🍧",
+    "name": "shaved ice",
+    "keywords": [
+      "shaved",
+      "ice"
+    ]
+  },
+  {
+    "emoji": "🍨",
+    "name": "ice cream",
+    "keywords": [
+      "ice",
+      "cream"
+    ]
+  },
+  {
+    "emoji": "🍩",
+    "name": "doughnut",
+    "keywords": [
+      "doughnut"
+    ]
+  },
+  {
+    "emoji": "🍪",
+    "name": "cookie",
+    "keywords": [
+      "cookie"
+    ]
+  },
+  {
+    "emoji": "🍫",
+    "name": "chocolate bar",
+    "keywords": [
+      "chocolate",
+      "bar"
+    ]
+  },
+  {
+    "emoji": "🍬",
+    "name": "candy",
+    "keywords": [
+      "candy"
+    ]
+  },
+  {
+    "emoji": "🍭",
+    "name": "lollipop",
+    "keywords": [
+      "lollipop"
+    ]
+  },
+  {
+    "emoji": "🍮",
+    "name": "custard",
+    "keywords": [
+      "custard"
+    ]
+  },
+  {
+    "emoji": "🍯",
+    "name": "honey pot",
+    "keywords": [
+      "honey",
+      "pot"
+    ]
+  },
+  {
+    "emoji": "🍰",
+    "name": "shortcake",
+    "keywords": [
+      "shortcake"
+    ]
+  },
+  {
+    "emoji": "🍱",
+    "name": "bento box",
+    "keywords": [
+      "bento",
+      "box"
+    ]
+  },
+  {
+    "emoji": "🍲",
+    "name": "pot of food",
+    "keywords": [
+      "pot",
+      "of",
+      "food"
+    ]
+  },
+  {
+    "emoji": "🍳",
+    "name": "cooking",
+    "keywords": [
+      "cooking"
+    ]
+  },
+  {
+    "emoji": "🍴",
+    "name": "fork and knife",
+    "keywords": [
+      "fork",
+      "and",
+      "knife"
+    ]
+  },
+  {
+    "emoji": "🍵",
+    "name": "teacup without handle",
+    "keywords": [
+      "teacup",
+      "without",
+      "handle"
+    ]
+  },
+  {
+    "emoji": "🍶",
+    "name": "sake bottle and cup",
+    "keywords": [
+      "sake",
+      "bottle",
+      "and",
+      "cup"
+    ]
+  },
+  {
+    "emoji": "🍷",
+    "name": "wine glass",
+    "keywords": [
+      "wine",
+      "glass"
+    ]
+  },
+  {
+    "emoji": "🍸",
+    "name": "cocktail glass",
+    "keywords": [
+      "cocktail",
+      "glass"
+    ]
+  },
+  {
+    "emoji": "🍹",
+    "name": "tropical drink",
+    "keywords": [
+      "tropical",
+      "drink"
+    ]
+  },
+  {
+    "emoji": "🍺",
+    "name": "beer mug",
+    "keywords": [
+      "beer",
+      "mug"
+    ]
+  },
+  {
+    "emoji": "🍻",
+    "name": "clinking beer mugs",
+    "keywords": [
+      "clinking",
+      "beer",
+      "mugs"
+    ]
+  },
+  {
+    "emoji": "🍼",
+    "name": "baby bottle",
+    "keywords": [
+      "baby",
+      "bottle"
+    ]
+  },
+  {
+    "emoji": "🍽",
+    "name": "fork and knife with plate",
+    "keywords": [
+      "fork",
+      "and",
+      "knife",
+      "with",
+      "plate"
+    ]
+  },
+  {
+    "emoji": "🍾",
+    "name": "bottle with popping cork",
+    "keywords": [
+      "bottle",
+      "with",
+      "popping",
+      "cork"
+    ]
+  },
+  {
+    "emoji": "🍿",
+    "name": "popcorn",
+    "keywords": [
+      "popcorn"
+    ]
+  },
+  {
+    "emoji": "🐀",
+    "name": "rat",
+    "keywords": [
+      "rat"
+    ]
+  },
+  {
+    "emoji": "🐁",
+    "name": "mouse",
+    "keywords": [
+      "mouse"
+    ]
+  },
+  {
+    "emoji": "🐂",
+    "name": "ox",
+    "keywords": [
+      "ox"
+    ]
+  },
+  {
+    "emoji": "🐃",
+    "name": "water buffalo",
+    "keywords": [
+      "water",
+      "buffalo"
+    ]
+  },
+  {
+    "emoji": "🐄",
+    "name": "cow",
+    "keywords": [
+      "cow"
+    ]
+  },
+  {
+    "emoji": "🐅",
+    "name": "tiger",
+    "keywords": [
+      "tiger"
+    ]
+  },
+  {
+    "emoji": "🐆",
+    "name": "leopard",
+    "keywords": [
+      "leopard"
+    ]
+  },
+  {
+    "emoji": "🐇",
+    "name": "rabbit",
+    "keywords": [
+      "rabbit"
+    ]
+  },
+  {
+    "emoji": "🐈",
+    "name": "cat",
+    "keywords": [
+      "cat"
+    ]
+  },
+  {
+    "emoji": "🐉",
+    "name": "dragon",
+    "keywords": [
+      "dragon"
+    ]
+  },
+  {
+    "emoji": "🐊",
+    "name": "crocodile",
+    "keywords": [
+      "crocodile"
+    ]
+  },
+  {
+    "emoji": "🐋",
+    "name": "whale",
+    "keywords": [
+      "whale"
+    ]
+  },
+  {
+    "emoji": "🐌",
+    "name": "snail",
+    "keywords": [
+      "snail"
+    ]
+  },
+  {
+    "emoji": "🐍",
+    "name": "snake",
+    "keywords": [
+      "snake"
+    ]
+  },
+  {
+    "emoji": "🐎",
+    "name": "horse",
+    "keywords": [
+      "horse"
+    ]
+  },
+  {
+    "emoji": "🐏",
+    "name": "ram",
+    "keywords": [
+      "ram"
+    ]
+  },
+  {
+    "emoji": "🐐",
+    "name": "goat",
+    "keywords": [
+      "goat"
+    ]
+  },
+  {
+    "emoji": "🐑",
+    "name": "sheep",
+    "keywords": [
+      "sheep"
+    ]
+  },
+  {
+    "emoji": "🐒",
+    "name": "monkey",
+    "keywords": [
+      "monkey"
+    ]
+  },
+  {
+    "emoji": "🐓",
+    "name": "rooster",
+    "keywords": [
+      "rooster"
+    ]
+  },
+  {
+    "emoji": "🐔",
+    "name": "chicken",
+    "keywords": [
+      "chicken"
+    ]
+  },
+  {
+    "emoji": "🐕",
+    "name": "dog",
+    "keywords": [
+      "dog"
+    ]
+  },
+  {
+    "emoji": "🐖",
+    "name": "pig",
+    "keywords": [
+      "pig"
+    ]
+  },
+  {
+    "emoji": "🐗",
+    "name": "boar",
+    "keywords": [
+      "boar"
+    ]
+  },
+  {
+    "emoji": "🐘",
+    "name": "elephant",
+    "keywords": [
+      "elephant"
+    ]
+  },
+  {
+    "emoji": "🐙",
+    "name": "octopus",
+    "keywords": [
+      "octopus"
+    ]
+  },
+  {
+    "emoji": "🐚",
+    "name": "spiral shell",
+    "keywords": [
+      "spiral",
+      "shell"
+    ]
+  },
+  {
+    "emoji": "🐛",
+    "name": "bug",
+    "keywords": [
+      "bug"
+    ]
+  },
+  {
+    "emoji": "🐜",
+    "name": "ant",
+    "keywords": [
+      "ant"
+    ]
+  },
+  {
+    "emoji": "🐝",
+    "name": "honeybee",
+    "keywords": [
+      "honeybee"
+    ]
+  },
+  {
+    "emoji": "🐞",
+    "name": "lady beetle",
+    "keywords": [
+      "lady",
+      "beetle"
+    ]
+  },
+  {
+    "emoji": "🐟",
+    "name": "fish",
+    "keywords": [
+      "fish"
+    ]
+  },
+  {
+    "emoji": "🐠",
+    "name": "tropical fish",
+    "keywords": [
+      "tropical",
+      "fish"
+    ]
+  },
+  {
+    "emoji": "🐡",
+    "name": "blowfish",
+    "keywords": [
+      "blowfish"
+    ]
+  },
+  {
+    "emoji": "🐢",
+    "name": "turtle",
+    "keywords": [
+      "turtle"
+    ]
+  },
+  {
+    "emoji": "🐣",
+    "name": "hatching chick",
+    "keywords": [
+      "hatching",
+      "chick"
+    ]
+  },
+  {
+    "emoji": "🐤",
+    "name": "baby chick",
+    "keywords": [
+      "baby",
+      "chick"
+    ]
+  },
+  {
+    "emoji": "🐥",
+    "name": "front-facing baby chick",
+    "keywords": [
+      "front-facing",
+      "baby",
+      "chick"
+    ]
+  },
+  {
+    "emoji": "🐦",
+    "name": "bird",
+    "keywords": [
+      "bird"
+    ]
+  },
+  {
+    "emoji": "🐧",
+    "name": "penguin",
+    "keywords": [
+      "penguin"
+    ]
+  },
+  {
+    "emoji": "🐨",
+    "name": "koala",
+    "keywords": [
+      "koala"
+    ]
+  },
+  {
+    "emoji": "🐩",
+    "name": "poodle",
+    "keywords": [
+      "poodle"
+    ]
+  },
+  {
+    "emoji": "🐪",
+    "name": "dromedary camel",
+    "keywords": [
+      "dromedary",
+      "camel"
+    ]
+  },
+  {
+    "emoji": "🐫",
+    "name": "bactrian camel",
+    "keywords": [
+      "bactrian",
+      "camel"
+    ]
+  },
+  {
+    "emoji": "🐬",
+    "name": "dolphin",
+    "keywords": [
+      "dolphin"
+    ]
+  },
+  {
+    "emoji": "🐭",
+    "name": "mouse face",
+    "keywords": [
+      "mouse",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐮",
+    "name": "cow face",
+    "keywords": [
+      "cow",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐯",
+    "name": "tiger face",
+    "keywords": [
+      "tiger",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐰",
+    "name": "rabbit face",
+    "keywords": [
+      "rabbit",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐱",
+    "name": "cat face",
+    "keywords": [
+      "cat",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐲",
+    "name": "dragon face",
+    "keywords": [
+      "dragon",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐳",
+    "name": "spouting whale",
+    "keywords": [
+      "spouting",
+      "whale"
+    ]
+  },
+  {
+    "emoji": "🐴",
+    "name": "horse face",
+    "keywords": [
+      "horse",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐵",
+    "name": "monkey face",
+    "keywords": [
+      "monkey",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐶",
+    "name": "dog face",
+    "keywords": [
+      "dog",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐷",
+    "name": "pig face",
+    "keywords": [
+      "pig",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐸",
+    "name": "frog face",
+    "keywords": [
+      "frog",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐹",
+    "name": "hamster face",
+    "keywords": [
+      "hamster",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐺",
+    "name": "wolf face",
+    "keywords": [
+      "wolf",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐻",
+    "name": "bear face",
+    "keywords": [
+      "bear",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐼",
+    "name": "panda face",
+    "keywords": [
+      "panda",
+      "face"
+    ]
+  },
+  {
+    "emoji": "🐽",
+    "name": "pig nose",
+    "keywords": [
+      "pig",
+      "nose"
+    ]
+  },
+  {
+    "emoji": "🐾",
+    "name": "paw prints",
+    "keywords": [
+      "paw",
+      "prints"
+    ]
+  },
+  {
+    "emoji": "🐿",
+    "name": "chipmunk",
+    "keywords": [
+      "chipmunk"
+    ]
+  },
+  {
+    "emoji": "👀",
+    "name": "eyes",
+    "keywords": [
+      "eyes"
+    ]
+  },
+  {
+    "emoji": "👁",
+    "name": "eye",
+    "keywords": [
+      "eye"
+    ]
+  },
+  {
+    "emoji": "👂",
+    "name": "ear",
+    "keywords": [
+      "ear"
+    ]
+  },
+  {
+    "emoji": "👃",
+    "name": "nose",
+    "keywords": [
+      "nose"
+    ]
+  },
+  {
+    "emoji": "👄",
+    "name": "mouth",
+    "keywords": [
+      "mouth"
+    ]
+  },
+  {
+    "emoji": "👅",
+    "name": "tongue",
+    "keywords": [
+      "tongue"
+    ]
+  },
+  {
+    "emoji": "👆",
+    "name": "white up pointing backhand index",
+    "keywords": [
+      "white",
+      "up",
+      "pointing",
+      "backhand",
+      "index"
+    ]
+  },
+  {
+    "emoji": "👇",
+    "name": "white down pointing backhand index",
+    "keywords": [
+      "white",
+      "down",
+      "pointing",
+      "backhand",
+      "index"
+    ]
+  },
+  {
+    "emoji": "👈",
+    "name": "white left pointing backhand index",
+    "keywords": [
+      "white",
+      "left",
+      "pointing",
+      "backhand",
+      "index"
+    ]
+  },
+  {
+    "emoji": "👉",
+    "name": "white right pointing backhand index",
+    "keywords": [
+      "white",
+      "right",
+      "pointing",
+      "backhand",
+      "index"
+    ]
+  },
+  {
+    "emoji": "👊",
+    "name": "fisted hand sign",
+    "keywords": [
+      "fisted",
+      "hand",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "👋",
+    "name": "waving hand sign",
+    "keywords": [
+      "waving",
+      "hand",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "👌",
+    "name": "ok hand sign",
+    "keywords": [
+      "ok",
+      "hand",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "👍",
+    "name": "thumbs up sign",
+    "keywords": [
+      "thumbs",
+      "up",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "👎",
+    "name": "thumbs down sign",
+    "keywords": [
+      "thumbs",
+      "down",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "👏",
+    "name": "clapping hands sign",
+    "keywords": [
+      "clapping",
+      "hands",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "🚀",
+    "name": "rocket",
+    "keywords": [
+      "rocket"
+    ]
+  },
+  {
+    "emoji": "🚁",
+    "name": "helicopter",
+    "keywords": [
+      "helicopter"
+    ]
+  },
+  {
+    "emoji": "🚂",
+    "name": "steam locomotive",
+    "keywords": [
+      "steam",
+      "locomotive"
+    ]
+  },
+  {
+    "emoji": "🚃",
+    "name": "railway car",
+    "keywords": [
+      "railway",
+      "car"
+    ]
+  },
+  {
+    "emoji": "🚄",
+    "name": "high-speed train",
+    "keywords": [
+      "high-speed",
+      "train"
+    ]
+  },
+  {
+    "emoji": "🚅",
+    "name": "high-speed train with bullet nose",
+    "keywords": [
+      "high-speed",
+      "train",
+      "with",
+      "bullet",
+      "nose"
+    ]
+  },
+  {
+    "emoji": "🚆",
+    "name": "train",
+    "keywords": [
+      "train"
+    ]
+  },
+  {
+    "emoji": "🚇",
+    "name": "metro",
+    "keywords": [
+      "metro"
+    ]
+  },
+  {
+    "emoji": "🚈",
+    "name": "light rail",
+    "keywords": [
+      "light",
+      "rail"
+    ]
+  },
+  {
+    "emoji": "🚉",
+    "name": "station",
+    "keywords": [
+      "station"
+    ]
+  },
+  {
+    "emoji": "🚊",
+    "name": "tram",
+    "keywords": [
+      "tram"
+    ]
+  },
+  {
+    "emoji": "🚋",
+    "name": "tram car",
+    "keywords": [
+      "tram",
+      "car"
+    ]
+  },
+  {
+    "emoji": "🚌",
+    "name": "bus",
+    "keywords": [
+      "bus"
+    ]
+  },
+  {
+    "emoji": "🚍",
+    "name": "oncoming bus",
+    "keywords": [
+      "oncoming",
+      "bus"
+    ]
+  },
+  {
+    "emoji": "🚎",
+    "name": "trolleybus",
+    "keywords": [
+      "trolleybus"
+    ]
+  },
+  {
+    "emoji": "🚏",
+    "name": "bus stop",
+    "keywords": [
+      "bus",
+      "stop"
+    ]
+  },
+  {
+    "emoji": "🚐",
+    "name": "minibus",
+    "keywords": [
+      "minibus"
+    ]
+  },
+  {
+    "emoji": "🚑",
+    "name": "ambulance",
+    "keywords": [
+      "ambulance"
+    ]
+  },
+  {
+    "emoji": "🚒",
+    "name": "fire engine",
+    "keywords": [
+      "fire",
+      "engine"
+    ]
+  },
+  {
+    "emoji": "🚓",
+    "name": "police car",
+    "keywords": [
+      "police",
+      "car"
+    ]
+  },
+  {
+    "emoji": "🚔",
+    "name": "oncoming police car",
+    "keywords": [
+      "oncoming",
+      "police",
+      "car"
+    ]
+  },
+  {
+    "emoji": "🚕",
+    "name": "taxi",
+    "keywords": [
+      "taxi"
+    ]
+  },
+  {
+    "emoji": "🚖",
+    "name": "oncoming taxi",
+    "keywords": [
+      "oncoming",
+      "taxi"
+    ]
+  },
+  {
+    "emoji": "🚗",
+    "name": "automobile",
+    "keywords": [
+      "automobile"
+    ]
+  },
+  {
+    "emoji": "🚘",
+    "name": "oncoming automobile",
+    "keywords": [
+      "oncoming",
+      "automobile"
+    ]
+  },
+  {
+    "emoji": "🚙",
+    "name": "recreational vehicle",
+    "keywords": [
+      "recreational",
+      "vehicle"
+    ]
+  },
+  {
+    "emoji": "🚚",
+    "name": "delivery truck",
+    "keywords": [
+      "delivery",
+      "truck"
+    ]
+  },
+  {
+    "emoji": "🚛",
+    "name": "articulated lorry",
+    "keywords": [
+      "articulated",
+      "lorry"
+    ]
+  },
+  {
+    "emoji": "🚜",
+    "name": "tractor",
+    "keywords": [
+      "tractor"
+    ]
+  },
+  {
+    "emoji": "🚝",
+    "name": "monorail",
+    "keywords": [
+      "monorail"
+    ]
+  },
+  {
+    "emoji": "🚞",
+    "name": "mountain railway",
+    "keywords": [
+      "mountain",
+      "railway"
+    ]
+  },
+  {
+    "emoji": "🚟",
+    "name": "suspension railway",
+    "keywords": [
+      "suspension",
+      "railway"
+    ]
+  },
+  {
+    "emoji": "🚠",
+    "name": "mountain cableway",
+    "keywords": [
+      "mountain",
+      "cableway"
+    ]
+  },
+  {
+    "emoji": "🚡",
+    "name": "aerial tramway",
+    "keywords": [
+      "aerial",
+      "tramway"
+    ]
+  },
+  {
+    "emoji": "🚢",
+    "name": "ship",
+    "keywords": [
+      "ship"
+    ]
+  },
+  {
+    "emoji": "🚣",
+    "name": "rowboat",
+    "keywords": [
+      "rowboat"
+    ]
+  },
+  {
+    "emoji": "🚤",
+    "name": "speedboat",
+    "keywords": [
+      "speedboat"
+    ]
+  },
+  {
+    "emoji": "🚥",
+    "name": "horizontal traffic light",
+    "keywords": [
+      "horizontal",
+      "traffic",
+      "light"
+    ]
+  },
+  {
+    "emoji": "🚦",
+    "name": "vertical traffic light",
+    "keywords": [
+      "vertical",
+      "traffic",
+      "light"
+    ]
+  },
+  {
+    "emoji": "🚧",
+    "name": "construction sign",
+    "keywords": [
+      "construction",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "🚨",
+    "name": "police cars revolving light",
+    "keywords": [
+      "police",
+      "cars",
+      "revolving",
+      "light"
+    ]
+  },
+  {
+    "emoji": "🚩",
+    "name": "triangular flag on post",
+    "keywords": [
+      "triangular",
+      "flag",
+      "on",
+      "post"
+    ]
+  },
+  {
+    "emoji": "🚪",
+    "name": "door",
+    "keywords": [
+      "door"
+    ]
+  },
+  {
+    "emoji": "🚫",
+    "name": "no entry sign",
+    "keywords": [
+      "no",
+      "entry",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "🚬",
+    "name": "smoking symbol",
+    "keywords": [
+      "smoking",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚭",
+    "name": "no smoking symbol",
+    "keywords": [
+      "no",
+      "smoking",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚮",
+    "name": "put litter in its place symbol",
+    "keywords": [
+      "put",
+      "litter",
+      "in",
+      "its",
+      "place",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚯",
+    "name": "do not litter symbol",
+    "keywords": [
+      "do",
+      "not",
+      "litter",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚰",
+    "name": "potable water symbol",
+    "keywords": [
+      "potable",
+      "water",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚱",
+    "name": "non-potable water symbol",
+    "keywords": [
+      "non-potable",
+      "water",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚲",
+    "name": "bicycle",
+    "keywords": [
+      "bicycle"
+    ]
+  },
+  {
+    "emoji": "🚳",
+    "name": "no bicycles",
+    "keywords": [
+      "no",
+      "bicycles"
+    ]
+  },
+  {
+    "emoji": "🚴",
+    "name": "bicyclist",
+    "keywords": [
+      "bicyclist"
+    ]
+  },
+  {
+    "emoji": "🚵",
+    "name": "mountain bicyclist",
+    "keywords": [
+      "mountain",
+      "bicyclist"
+    ]
+  },
+  {
+    "emoji": "🚶",
+    "name": "pedestrian",
+    "keywords": [
+      "pedestrian"
+    ]
+  },
+  {
+    "emoji": "🚷",
+    "name": "no pedestrians",
+    "keywords": [
+      "no",
+      "pedestrians"
+    ]
+  },
+  {
+    "emoji": "🚸",
+    "name": "children crossing",
+    "keywords": [
+      "children",
+      "crossing"
+    ]
+  },
+  {
+    "emoji": "🚹",
+    "name": "mens symbol",
+    "keywords": [
+      "mens",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚺",
+    "name": "womens symbol",
+    "keywords": [
+      "womens",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚻",
+    "name": "restroom",
+    "keywords": [
+      "restroom"
+    ]
+  },
+  {
+    "emoji": "🚼",
+    "name": "baby symbol",
+    "keywords": [
+      "baby",
+      "symbol"
+    ]
+  },
+  {
+    "emoji": "🚽",
+    "name": "toilet",
+    "keywords": [
+      "toilet"
+    ]
+  },
+  {
+    "emoji": "🚾",
+    "name": "water closet",
+    "keywords": [
+      "water",
+      "closet"
+    ]
+  },
+  {
+    "emoji": "🚿",
+    "name": "shower",
+    "keywords": [
+      "shower"
+    ]
+  },
+  {
+    "emoji": "☀",
+    "name": "black sun with rays",
+    "keywords": [
+      "black",
+      "sun",
+      "with",
+      "rays"
+    ]
+  },
+  {
+    "emoji": "☁",
+    "name": "cloud",
+    "keywords": [
+      "cloud"
+    ]
+  },
+  {
+    "emoji": "☂",
+    "name": "umbrella",
+    "keywords": [
+      "umbrella"
+    ]
+  },
+  {
+    "emoji": "☃",
+    "name": "snowman",
+    "keywords": [
+      "snowman"
+    ]
+  },
+  {
+    "emoji": "☄",
+    "name": "comet",
+    "keywords": [
+      "comet"
+    ]
+  },
+  {
+    "emoji": "★",
+    "name": "black star",
+    "keywords": [
+      "black",
+      "star"
+    ]
+  },
+  {
+    "emoji": "☆",
+    "name": "white star",
+    "keywords": [
+      "white",
+      "star"
+    ]
+  },
+  {
+    "emoji": "☇",
+    "name": "lightning",
+    "keywords": [
+      "lightning"
+    ]
+  },
+  {
+    "emoji": "☈",
+    "name": "thunderstorm",
+    "keywords": [
+      "thunderstorm"
+    ]
+  },
+  {
+    "emoji": "☉",
+    "name": "sun",
+    "keywords": [
+      "sun"
+    ]
+  },
+  {
+    "emoji": "☊",
+    "name": "ascending node",
+    "keywords": [
+      "ascending",
+      "node"
+    ]
+  },
+  {
+    "emoji": "☋",
+    "name": "descending node",
+    "keywords": [
+      "descending",
+      "node"
+    ]
+  },
+  {
+    "emoji": "☌",
+    "name": "conjunction",
+    "keywords": [
+      "conjunction"
+    ]
+  },
+  {
+    "emoji": "☍",
+    "name": "opposition",
+    "keywords": [
+      "opposition"
+    ]
+  },
+  {
+    "emoji": "☎",
+    "name": "black telephone",
+    "keywords": [
+      "black",
+      "telephone"
+    ]
+  },
+  {
+    "emoji": "☏",
+    "name": "white telephone",
+    "keywords": [
+      "white",
+      "telephone"
+    ]
+  },
+  {
+    "emoji": "☐",
+    "name": "ballot box",
+    "keywords": [
+      "ballot",
+      "box"
+    ]
+  },
+  {
+    "emoji": "☑",
+    "name": "ballot box with check",
+    "keywords": [
+      "ballot",
+      "box",
+      "with",
+      "check"
+    ]
+  },
+  {
+    "emoji": "☒",
+    "name": "ballot box with x",
+    "keywords": [
+      "ballot",
+      "box",
+      "with",
+      "x"
+    ]
+  },
+  {
+    "emoji": "☓",
+    "name": "saltire",
+    "keywords": [
+      "saltire"
+    ]
+  },
+  {
+    "emoji": "☔",
+    "name": "umbrella with rain drops",
+    "keywords": [
+      "umbrella",
+      "with",
+      "rain",
+      "drops"
+    ]
+  },
+  {
+    "emoji": "✀",
+    "name": "black safety scissors",
+    "keywords": [
+      "black",
+      "safety",
+      "scissors"
+    ]
+  },
+  {
+    "emoji": "✁",
+    "name": "upper blade scissors",
+    "keywords": [
+      "upper",
+      "blade",
+      "scissors"
+    ]
+  },
+  {
+    "emoji": "✂",
+    "name": "black scissors",
+    "keywords": [
+      "black",
+      "scissors"
+    ]
+  },
+  {
+    "emoji": "✃",
+    "name": "lower blade scissors",
+    "keywords": [
+      "lower",
+      "blade",
+      "scissors"
+    ]
+  },
+  {
+    "emoji": "✄",
+    "name": "white scissors",
+    "keywords": [
+      "white",
+      "scissors"
+    ]
+  },
+  {
+    "emoji": "✅",
+    "name": "white heavy check mark",
+    "keywords": [
+      "white",
+      "heavy",
+      "check",
+      "mark"
+    ]
+  },
+  {
+    "emoji": "✆",
+    "name": "telephone location sign",
+    "keywords": [
+      "telephone",
+      "location",
+      "sign"
+    ]
+  },
+  {
+    "emoji": "✇",
+    "name": "tape drive",
+    "keywords": [
+      "tape",
+      "drive"
+    ]
+  },
+  {
+    "emoji": "✈",
+    "name": "airplane",
+    "keywords": [
+      "airplane"
+    ]
+  },
+  {
+    "emoji": "✉",
+    "name": "envelope",
+    "keywords": [
+      "envelope"
+    ]
+  },
+  {
+    "emoji": "✊",
+    "name": "raised fist",
+    "keywords": [
+      "raised",
+      "fist"
+    ]
+  },
+  {
+    "emoji": "✋",
+    "name": "raised hand",
+    "keywords": [
+      "raised",
+      "hand"
+    ]
+  },
+  {
+    "emoji": "✌",
+    "name": "victory hand",
+    "keywords": [
+      "victory",
+      "hand"
+    ]
+  },
+  {
+    "emoji": "✍",
+    "name": "writing hand",
+    "keywords": [
+      "writing",
+      "hand"
+    ]
+  },
+  {
+    "emoji": "✎",
+    "name": "lower right pencil",
+    "keywords": [
+      "lower",
+      "right",
+      "pencil"
+    ]
+  },
+  {
+    "emoji": "✏",
+    "name": "pencil",
+    "keywords": [
+      "pencil"
+    ]
+  },
+  {
+    "emoji": "✐",
+    "name": "upper right pencil",
+    "keywords": [
+      "upper",
+      "right",
+      "pencil"
+    ]
+  },
+  {
+    "emoji": "✑",
+    "name": "white nib",
+    "keywords": [
+      "white",
+      "nib"
+    ]
+  },
+  {
+    "emoji": "✒",
+    "name": "black nib",
+    "keywords": [
+      "black",
+      "nib"
+    ]
+  },
+  {
+    "emoji": "✓",
+    "name": "check mark",
+    "keywords": [
+      "check",
+      "mark"
+    ]
+  },
+  {
+    "emoji": "✔",
+    "name": "heavy check mark",
+    "keywords": [
+      "heavy",
+      "check",
+      "mark"
+    ]
+  }
+]

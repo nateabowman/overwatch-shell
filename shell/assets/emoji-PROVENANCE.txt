@@ -1,0 +1,1 @@
+Fallback selection of Unicode characters. Names generated from Python unicodedata 16.0.0. No artwork is bundled; glyphs use the installed emoji font. Unicode standard: https://www.unicode.org/standard/standard.html

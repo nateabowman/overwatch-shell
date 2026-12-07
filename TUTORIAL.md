@@ -32,14 +32,17 @@ Used by parts of the shell (it runs without them, minus that feature):
 
 | Package | For |
 | --- | --- |
-| `bluez-utils` | Bluetooth switch and device list |
+| BlueZ and a pairing agent | Native Bluetooth discovery, pairing and device controls; `bluetoothctl` is optional |
 | `power-profiles-daemon` | power profile buttons |
 | `swash` | screenshot editor after a capture |
 | `btop` | opens when you click the CPU / MEM / GPU readouts |
 | `fastfetch` | the themed terminal readout |
 | `hyprland-plugin-hyprbars` (AUR) | window title bars; without it the buttons sit in the top bar |
 | `hyprpolkitagent` | password prompts for apps |
-| `noctalia` | the emoji list (`/usr/share/noctalia/assets/emoji.json`) and `scripts/apply-system-theme`, which recolours GTK and Qt apps to match |
+| `noctalia` | optional `scripts/apply-system-theme` integration; the emoji picker now bundles independent fallback data |
+| `wf-recorder` | current-monitor recording with visible stop controls |
+| `fd` / `find` | opt-in bounded filename search |
+| `pavucontrol`, `blueman-manager`, `nmtui` | explicit advanced-device configuration handoffs |
 
 Fonts: the game's own menu font (GorDIN) is copied from your install in step 3. The shell
 also uses **Share Tech Mono** for numbers and falls back to **Rajdhani** for labels; both are
@@ -117,7 +120,7 @@ and `hl.env("HYPRCURSOR_SIZE", "32")` to your config to keep it).
 | `SUPER+B` | stealth mode on / off |
 | `SUPER+SHIFT+W` / `SUPER+CTRL+SHIFT+W` | next / previous backdrop |
 | `SUPER+SHIFT+O` | scanlines on / off |
-| `SUPER+SHIFT+M` | sounds: all, effects only, silent |
+| `SUPER+SHIFT+M` | sounds: all, effects only, silent (effective status shown) |
 | `SUPER+SHIFT+C` | stay awake |
 | `SUPER+N` / `SUPER+SHIFT+N` | minimize / restore |
 | `SUPER+ALT+Up` | maximize |
@@ -181,3 +184,15 @@ USB, or a snapshot entry). The change is small, but it is your boot loader.
 - **Everything is too big or small**: the layout assumes a HiDPI panel at about 1.6x scale.
   Change your monitor scale, or the sizes in `core/Theme.qml`.
 - **Turn it all off**: remove `require("overwatch")` from `hyprland.lua` and reload.
+
+## Daily use evolution
+
+Operational is the default atmosphere. The searchable Settings application, managed clipboard,
+calendar, overview and diagnostics are described in [docs/DAILY_USE.md](docs/DAILY_USE.md).
+Run `python3 tests/validate.py` for safe fixtures and `python3 tests/preview.py --check` for a
+temporary mixed-monitor preview. See [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) for
+verification evidence and production acceptance gates. Boot/login theming remains optional.
+
+### Classic restoration
+
+Classic Combine is the default for new installs. Existing settings migrate without losing personal choices. Settings → Appearance offers Classic, Minimal, Operational and Cinematic plus an effects status dashboard. Search the launcher for an individual setting (for example `voice` or `text size`) or `keyboard shortcuts` to discover your live bindings. See [daily-use configuration](docs/DAILY_USE.md) for the reversible Classic rollout helper and its Wardogs routing preservation.

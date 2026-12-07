@@ -12,14 +12,18 @@ Scope {
     property string secret: ""
     property int testSeconds: 0        // > 0 while a self-unlocking trial lock is running
 
-    function engage() {
+    function engage(trial) {
+        // A production request upgrades a trial; it can never inherit a timed release.
+        if (!trial) { root.testSeconds = 0; root.testUntil = 0 }
+        if (lock.locked) return
         Shell.close()
         root.state = "idle"
         root.secret = ""
         lock.locked = true
         Shell.locked = true
     }
-    function release() {
+    function release(authenticated) {
+        if (!authenticated && root.testSeconds <= 0) return
         lock.locked = false
         Shell.locked = false
         Shell.unlocked()
@@ -35,8 +39,8 @@ Scope {
 
     Connections {
         target: Shell
-        function onLockRequested() { root.engage() }
-        function onLockTestRequested() { root.testUntil = Date.now() + 30000; root.testSeconds = 30; root.engage() }
+        function onLockRequested() { root.engage(false) }
+        function onLockTestRequested() { if (lock.locked) return; root.testUntil = Date.now() + 30000; root.testSeconds = 30; root.engage(true) }
         function onDenyPreviewRequested() { if (root.testSeconds > 0 && lock.locked) { root.state = "idle"; root.state = "denied"; Shell.denied() } }
     }
 
@@ -49,7 +53,7 @@ Scope {
         onDateChanged: {
             if (root.testSeconds <= 0 || !lock.locked) return
             var left = Math.ceil((root.testUntil - Date.now()) / 1000)
-            if (left <= 0) root.release(); else root.testSeconds = left
+            if (left <= 0) root.release(false); else root.testSeconds = left
         }
     }
 
@@ -58,7 +62,7 @@ Scope {
         onPamMessage: if (responseRequired) respond(root.secret)
         onCompleted: result => {
             root.secret = ""
-            if (result === PamResult.Success) root.release()
+            if (result === PamResult.Success) root.release(true)
             else { root.state = "denied"; Shell.denied() }
         }
         onError: { root.secret = ""; root.state = "denied" }
@@ -66,6 +70,8 @@ Scope {
 
     WlSessionLock {
         id: lock
+        onSecureChanged: Shell.lockSecure = secure
+        onLockedChanged: Shell.locked = locked || secure
         WlSessionLockSurface {
             id: surface
             color: Theme.base
@@ -87,11 +93,11 @@ Scope {
                 width: Math.min(400, parent.width * 0.27); height: width * 0.92
                 opacity: 0.94
                 SequentialAnimation on opacity {
-                    loops: Animation.Infinite
-                    NumberAnimation { to: 0.86; duration: 2600 }
-                    NumberAnimation { to: 0.96; duration: 80 }
-                    NumberAnimation { to: 0.80; duration: 60 }
-                    NumberAnimation { to: 0.94; duration: 1900 }
+                    loops: Animation.Infinite; running: surface.visible && Theme.ambientMotion
+                    NumberAnimation { to: 0.86; duration: Theme.fullMotion ? 2600 : 0 }
+                    NumberAnimation { to: 0.96; duration: Theme.fullMotion ? 80 : 0 }
+                    NumberAnimation { to: 0.80; duration: Theme.fullMotion ? 60 : 0 }
+                    NumberAnimation { to: 0.94; duration: Theme.fullMotion ? 1900 : 0 }
                 }
                 Chamfer { anchors.fill: parent; cut: 26; tl: false; br: false; fillColor: Qt.rgba(0.05, 0.16, 0.22, 0.86); strokeColor: Theme.teal; strokeWidth: 2 }
                 Chamfer { anchors.fill: parent; anchors.margins: 9; cut: 20; tl: false; br: false; fillColor: "transparent"; strokeColor: Theme.tealDim }
@@ -143,11 +149,11 @@ Scope {
             StaticBurst { id: burst; anchors.fill: parent; Component.onCompleted: fire() }
             ShaderEffect {
                 anchors.fill: parent
-                visible: !Theme.stealth
+                visible: Effects.enabled("scanlines")
                 property real time: 0
                 property real lines: height / 2
                 fragmentShader: Qt.resolvedUrl("../overlay/scan.frag.qsb")
-                Timer { interval: 50; repeat: true; running: lock.locked; onTriggered: parent.time += 0.05 }
+                Timer { interval: 50; repeat: true; running: lock.locked && Effects.enabled("scanlines"); onTriggered: parent.time += 0.05 }
             }
 
             // Denial flash
@@ -156,7 +162,7 @@ Scope {
                 anchors.fill: parent
                 color: Theme.red
                 opacity: 0
-                NumberAnimation { id: denyAnim; target: deny; property: "opacity"; from: 0.35; to: 0; duration: 500 }
+                NumberAnimation { id: denyAnim; target: deny; property: "opacity"; from: 0.35; to: 0; duration: Theme.feedbackDuration }
             }
             Connections {
                 target: root
@@ -207,10 +213,10 @@ Scope {
                     width: 420; height: 46
                     SequentialAnimation {
                         id: shake
-                        NumberAnimation { target: box; property: "x"; to: 10; duration: 40 }
-                        NumberAnimation { target: box; property: "x"; to: -8; duration: 60 }
-                        NumberAnimation { target: box; property: "x"; to: 5; duration: 50 }
-                        NumberAnimation { target: box; property: "x"; to: 0; duration: 40 }
+                        NumberAnimation { target: box; property: "x"; to: 10; duration: Theme.fullMotion ? 40 : 0 }
+                        NumberAnimation { target: box; property: "x"; to: -8; duration: Theme.fullMotion ? 60 : 0 }
+                        NumberAnimation { target: box; property: "x"; to: 5; duration: Theme.fullMotion ? 50 : 0 }
+                        NumberAnimation { target: box; property: "x"; to: 0; duration: Theme.fullMotion ? 40 : 0 }
                     }
                     Chamfer {
                         anchors.fill: parent
@@ -230,9 +236,9 @@ Scope {
                             width: 7; height: 14; color: Theme.teal
                             visible: root.state !== "checking"
                             SequentialAnimation on opacity {
-                                loops: Animation.Infinite
-                                NumberAnimation { to: 0.1; duration: 500 }
-                                NumberAnimation { to: 1; duration: 500 }
+                                loops: Animation.Infinite; running: surface.visible && Theme.ambientMotion
+                                NumberAnimation { to: 0.1; duration: Theme.feedbackDuration }
+                                NumberAnimation { to: 1; duration: Theme.feedbackDuration }
                             }
                         }
                     }
@@ -242,6 +248,7 @@ Scope {
                         focus: true
                         echoMode: TextInput.Password
                         enabled: root.state !== "checking"
+                        onEnabledChanged: if (enabled) forceActiveFocus()
                         onTextChanged: if (text.length && root.state === "denied") root.state = "idle"
                         onAccepted: { var t = text; text = ""; root.submit(t) }
                         Keys.onEscapePressed: text = ""

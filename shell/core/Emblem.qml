@@ -21,14 +21,14 @@ Item {
     }
     MultiEffect {
         anchors.fill: parent
-        visible: !Theme.stealth
+        visible: !Theme.stealth && claw.status === Image.Ready
         source: claw
         colorization: 1
         colorizationColor: root.color
     }
     Grid {
         anchors.fill: parent
-        visible: Theme.stealth
+        visible: Theme.stealth || claw.status !== Image.Ready
         columns: 2
         spacing: root.width * 0.14
         Repeater {

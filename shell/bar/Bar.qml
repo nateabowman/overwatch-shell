@@ -12,11 +12,19 @@ PanelWindow {
     implicitHeight: Theme.barHeight
     color: "transparent"
     WlrLayershell.namespace: "overwatch-bar"
+    WlrLayershell.layer: Shell.barsRaised ? WlrLayer.Overlay : WlrLayer.Top
 
-    readonly property int battery: UPower.displayDevice ? Math.round(UPower.displayDevice.percentage * 100) : 100
+    readonly property int battery: UPower.displayDevice && UPower.displayDevice.isPresent ? Math.round(UPower.displayDevice.percentage * 100) : -1
     readonly property color hairline: UPower.onBattery && battery <= 7 ? Theme.red
         : (UPower.onBattery && battery <= 15 ? Theme.amber : Theme.line)
 
+    Rectangle {
+        anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
+        width: recordingText.implicitWidth+20; height: Theme.barHeight
+        color: Theme.error; visible: Recording.active; z: 20
+        Text { id: recordingText; anchors.centerIn: parent; text: "● Recording · click to stop"; color: Theme.base; font.family: Theme.plainFont; font.pixelSize: 12 }
+        TapHandler { onTapped: Recording.stop() }
+    }
     SystemClock { id: clock; precision: SystemClock.Seconds }
 
     Rectangle { anchors.fill: parent; color: Theme.panel }
@@ -28,7 +36,7 @@ PanelWindow {
         height: 1
         color: bar.hairline
         SequentialAnimation on opacity {
-            running: UPower.onBattery && bar.battery <= 7
+            running: Theme.fullMotion && UPower.onBattery && bar.battery <= 7
             loops: Animation.Infinite
             alwaysRunToEnd: true
             NumberAnimation { to: 0.25; duration: 900 }
@@ -51,8 +59,8 @@ PanelWindow {
             id: emblem
             anchors.verticalCenter: parent.verticalCenter
             readonly property string about: Theme.t("CIVIL PROTECTION TERMINAL\nApplications, search and power controls", "Applications, search and power")
-            HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: hovered ? Shell.tip(emblem.about, emblem) : Shell.untip(emblem.about) }
-            TapHandler { onTapped: Shell.toggle("launcher") }
+            HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: hovered ? Shell.tip(emblem.about, emblem, bar.screen) : Shell.untip(emblem.about) }
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: Shell.toggle("launcher", bar.screen) }
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
@@ -119,7 +127,7 @@ PanelWindow {
                 Readout {
                     anchors.verticalCenter: parent.verticalCenter
                     label: stat.modelData.label
-                    value: (stat.value < 10 ? " " : "") + stat.value + "%"
+                    value: Sys.stale || stat.value < 0 ? "—" : (stat.value < 10 ? " " : "") + stat.value + "%"
                     valueColor: stat.value >= 90 ? Theme.amber : (sh.hovered ? Theme.white : Theme.text)
                 }
                 Spark { anchors.verticalCenter: parent.verticalCenter; visible: stat.modelData.id === "cpu"; samples: Sys.cpuHist }
@@ -127,11 +135,11 @@ PanelWindow {
                     id: sh
                     cursorShape: Qt.PointingHandCursor
                     onHoveredChanged: {
-                        if (hovered) { Shell.detailX = stat.mapToItem(null, 0, 0).x; Shell.detail = stat.modelData.id }
+                        if (hovered) { Shell.detailMonitor=bar.screen ? bar.screen.name : ""; Shell.detailX = stat.mapToItem(null, 0, 0).x; Shell.detail = stat.modelData.id }
                         else if (Shell.detail === stat.modelData.id) Shell.detail = ""
                     }
                 }
-                TapHandler { onTapped: { Shell.fx("click"); Quickshell.execDetached(["sh", "-c", "uwsm app -- kitty -e btop || kitty -e btop"]) } }
+                TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: { Shell.fx("click"); Quickshell.execDetached(["sh", "-c", "uwsm app -- kitty -e btop || kitty -e btop"]) } }
             }
         }
         // Everything from here on opens the control panel
@@ -141,8 +149,8 @@ PanelWindow {
             Readout {
                 anchors.verticalCenter: parent.verticalCenter
                 label: Theme.t("UPLINK", "Network")
-                value: Sys.netType === "none" ? Theme.t("SEVERED", "offline") : (Sys.shownNet.length > 14 ? Sys.shownNet.substring(0, 13) + "…" : Sys.shownNet)
-                valueColor: Sys.netType === "none" ? Theme.amber : Theme.text
+                value: Sys.netType === "unavailable" ? "Unavailable" : Sys.netType === "none" ? Theme.t("SEVERED", "offline") : (Sys.shownNet.length > 14 ? Sys.shownNet.substring(0, 13) + "…" : Sys.shownNet)
+                valueColor: Sys.netType === "unavailable" ? Theme.muted : Sys.netType === "none" ? Theme.amber : Theme.text
             }
             Volume { anchors.verticalCenter: parent.verticalCenter }
             Stability { id: stab; anchors.verticalCenter: parent.verticalCenter }
@@ -151,19 +159,19 @@ PanelWindow {
             readonly property string about: {
                 var left = dev ? (UPower.onBattery ? dev.timeToEmpty : dev.timeToFull) : 0
                 var hm = left > 0 ? Math.floor(left / 3600) + "h " + Math.round((left % 3600) / 60) + "m " + (UPower.onBattery ? "remaining" : "to full") : (UPower.onBattery ? "on battery" : "plugged in")
-                return Theme.t("UPLINK", "Network") + ": " + (Sys.netType === "none" ? "not connected" : Sys.shownNet + " (" + Sys.netType + ")")
-                    + "\n" + Theme.t("STABILITY", "Battery") + ": " + bar.battery + "%, " + hm
+                return Theme.t("UPLINK", "Network") + ": " + (Sys.netType === "unavailable" ? "Unavailable" : Sys.netType === "none" ? "not connected" : Sys.shownNet + " (" + Sys.netType + ")")
+                    + "\n" + Theme.t("STABILITY", "Battery") + ": " + (bar.battery < 0 ? "Unavailable" : bar.battery + "%") + ", " + hm
                     + "\n" + Theme.t("CLICK: CONTROL PANEL   SCROLL ON AUDIO: VOLUME", "Click: quick settings. Scroll on volume to change it")
             }
-            HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: hovered ? Shell.tip(quick.about, quick) : Shell.untip(quick.about) }
-            TapHandler { onTapped: { Shell.fx("click"); Shell.toggle("control") } }
+            HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: hovered ? Shell.tip(quick.about, quick, bar.screen) : Shell.untip(quick.about) }
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: { Shell.fx("click"); Shell.toggle("control", bar.screen) } }
         }
         Rectangle { width: 1; height: 16; color: Theme.faint; anchors.verticalCenter: parent.verticalCenter }
         Column {
             anchors.verticalCenter: parent.verticalCenter
             spacing: -2
             HoverHandler { cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: { Shell.fx("click"); Shell.toggle("control") } }
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: { Shell.fx("click"); Shell.toggle("calendar", bar.screen) } }
             Text {
                 anchors.right: parent.right
                 text: Qt.formatDateTime(clock.date, "HH:mm:ss")

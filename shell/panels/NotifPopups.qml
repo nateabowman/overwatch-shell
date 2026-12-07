@@ -6,7 +6,8 @@ import qs.services
 
 // Stack of live notices in the top-right corner.
 PanelWindow {
-    visible: Notifs.popups.length > 0 && Shell.open !== "notifications"
+    screen: Shell.focusedScreen()
+    visible: !Shell.locked && Notifs.popups.length > 0 && Shell.open !== "notifications"
     anchors { top: true; right: true }
     margins { top: 10; right: 10 }
     implicitWidth: 400

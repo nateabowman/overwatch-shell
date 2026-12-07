@@ -29,7 +29,7 @@ Row {
                 font.family: Theme.mono; font.pixelSize: 11
             }
             HoverHandler { id: h; onHoveredChanged: if (hovered) Shell.fx("hover") }
-            TapHandler { onTapped: { Shell.fx("click"); if (Windows.active) Windows.act(btn.modelData.cmd, Windows.active.address) } }
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: { Shell.fx("click"); if (Windows.active) Windows.act(btn.modelData.cmd, Windows.active.address) } }
         }
     }
 }

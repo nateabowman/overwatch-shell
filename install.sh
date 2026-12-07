@@ -16,7 +16,7 @@ keep() { [ -e "$1" ] && [ ! -e "$1.pre-overwatch" ] && cp -a "$1" "$1.pre-overwa
 
 say "checking what is installed"
 missing=()
-for t in qs hyprctl jq pw-play wl-copy cliphist grim slurp brightnessctl nmcli magick ffmpeg python3; do
+for t in qs hyprctl jq pw-play wl-copy cliphist grim slurp brightnessctl nmcli magick ffmpeg python3 wf-recorder powerprofilesctl; do
     command -v "$t" >/dev/null 2>&1 || missing+=("$t")
 done
 [ ${#missing[@]} -eq 0 ] || echo "   not found: ${missing[*]}  (see TUTORIAL.md, 'Packages'; the shell runs without some of these, with features missing)"

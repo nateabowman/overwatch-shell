@@ -3,12 +3,21 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import QtQuick
+import "WindowModel.js" as WindowModel
 
 // Every open window, for the taskbar and the window controls in the top bar.
 Singleton {
     id: root
-    property var list: []        // { address, cls, title, ws, minimized, maximized, active }
+    property var list: []        // { address, cls, title, ws, minimized, focus, active }
     property var active: null
+    // The same windows for views: addresses in the order the windows first appeared (it never
+    // reshuffles, unlike Hyprland's own list, which is in stacking order) and a lookup by address.
+    // All of these are only reassigned when something changed, so views are not rebuilt per poll.
+    property var order: []
+    property var byAddress: ({})
+    readonly property var blank: ({ address: "", cls: "", title: "", ws: "", minimized: false, focus: -1, active: false })
+    property var attention: []
+    property string sig: ""
     // Title bars from the hyprbars plugin: height (0 = plugin not loaded) and the
     // classes that get none. Written by ~/.config/hypr/config/titlebars.lua.
     property int barHeight: 0
@@ -39,11 +48,22 @@ Singleton {
     readonly property string tool: Qt.resolvedUrl("../scripts/owwin").toString().replace("file://", "")
 
     function act(cmd, address) {
+        if (["minimize", "restore", "toggle", "focus", "maximize", "close", "float-all"].indexOf(cmd) < 0) return
+        if (address && !/^0x[0-9a-fA-F]{1,16}$/.test(address)) return
         var args = [tool, cmd]
         if (address) args.push(address)
-        Quickshell.execDetached(args)
+        Operations.run("Window " + cmd, args)
     }
-    function dispatch(lua) { Quickshell.execDetached(["hyprctl", "dispatch", lua]) }
+    function dispatch(lua) { Operations.run("Workspace",["hyprctl", "dispatch", lua]) }
+    function snap(address, layout) {
+        if (!/^0x[0-9a-fA-F]{1,16}$/.test(address) || ["left","right","tl","tr","bl","br","center"].indexOf(layout)<0) return
+        Operations.run("Window snap",[tool,"snap",layout,address])
+    }
+    function move(address,workspace) {
+        if (!/^0x[0-9a-fA-F]{1,16}$/.test(address) || workspace<1 || workspace>999 || Math.floor(workspace)!==workspace) return
+        Operations.run("Window move",[tool,"workspace",address,String(workspace)])
+    }
+    Connections { target: Operations; function onCompleted(label,success) { if (label.startsWith("Window")) root.poll() } }
 
     Process {
         id: query
@@ -53,23 +73,14 @@ Singleton {
         onRunningChanged: {
             if (running) { buf = ""; return }
             try {
-                var raw = JSON.parse(buf)
-                var out = [], act = null
-                for (var i = 0; i < raw.length; i++) {
-                    var c = raw[i]
-                    if (!c.mapped || (!c.title && !c.class)) continue
-                    if (root.hidden.indexOf(c.address) >= 0) continue
-                    var min = c.workspace.name === "special:minimized"
-                    var w = {
-                        address: c.address, cls: c.class || c.initialClass || "", title: c.title || c.class,
-                        ws: c.workspace.name, minimized: min, maximized: c.fullscreen === 1,
-                        active: c.focusHistoryID === 0 && !min
-                    }
-                    if (w.active) act = w
-                    out.push(w)
-                }
-                root.list = out
-                root.active = act
+                var next = WindowModel.snapshot(JSON.parse(buf), root.order, root.hidden, root.attention)
+                if (next.signature === root.sig) return
+                root.sig = next.signature
+                root.byAddress = next.byAddress
+                if (next.order.join() !== root.order.join()) root.order = next.order
+                root.list = next.list
+                root.active = next.active
+                root.attention = root.attention.filter(address => next.byAddress[address] && !next.byAddress[address].active)
             } catch (e) { }
         }
     }
@@ -81,6 +92,7 @@ Singleton {
         target: Hyprland
         function onRawEvent(event) {
             var n = event.name
+            if (n === "urgent") { var address = "0x" + event.data.replace(/^0x/, ""); if (root.attention.indexOf(address)<0) root.attention = root.attention.concat([address]); soon.restart() }
             if (n === "windowtitlev2") { if (!titles.running) titles.start(); return }
             if (n === "minimized") {
                 var p = event.data.split(",")

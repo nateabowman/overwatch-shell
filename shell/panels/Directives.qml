@@ -20,23 +20,27 @@ PanelWindow {
         { verb: "AMPUTATE",    plain: "Shut down", wait: 3, danger: true,  cmd: "systemctl poweroff" }
     ]
 
-    visible: shown
+    visible: lifecycle.retained
+    property string originMonitor: ""
+    screen: Shell.screenNamed(originMonitor)
+    Connections { target: Shell; function onOpenChanged() { if (win.shown) win.originMonitor = Shell.panelMonitor } }
+    PanelLifecycle { id: lifecycle; requested: win.shown && !Shell.locked }
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "overwatch-panel"
-    WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: lifecycle.interactive ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     function execute(i) {
-        var a = actions[i]
+        if (i<0 || i>=actions.length) return
         Shell.close()
-        if (i === 0 || i === 2) Shell.lockRequested()
-        if (a.cmd.length) Shell.run((i === 2 ? "sleep 1; " : "") + a.cmd)
+        if (i===0) Shell.lockRequested()
+        else Session.run(["","logout","suspend","reboot","poweroff"][i])
     }
     onCurrentChanged: if (shown) Shell.fx("move")
     function choose(i) {
-        if (pending >= 0) return
+        if (pending >= 0 || i < 0 || i >= actions.length || Math.floor(i)!==i) return
         Shell.fx("select")
         current = i
         if (actions[i].wait > 0) { pending = i; remaining = actions[i].wait; countdown.restart() }
@@ -45,7 +49,7 @@ PanelWindow {
     function cancel() {
         if (pending >= 0) { countdown.stop(); pending = -1 } else Shell.close()
     }
-    onShownChanged: { countdown.stop(); pending = -1; current = 0; if (shown) { keys.forceActiveFocus(); pop.restart(); burst.fire() } }
+    onShownChanged: { countdown.stop(); pending = -1; current = 0; if (shown) { keys.forceActiveFocus(); burst.fire() } }
 
     // Asked for from the launcher's power row: open on that action and start it
     Connections {
@@ -63,6 +67,8 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
+        enabled: lifecycle.interactive
+        opacity: lifecycle.progress
         color: Qt.rgba(0.02, 0.03, 0.04, 0.55)
         TapHandler { onTapped: point => { var p = point.position; if (p.x < keys.x || p.x > keys.x + keys.width || p.y < keys.y || p.y > keys.y + keys.height) win.cancel() } }
     }
@@ -70,10 +76,12 @@ PanelWindow {
     Item {
         id: keys
         anchors.centerIn: parent
-        width: 460
+        width: Math.min(460 * Theme.textScale, Math.max(240, win.width - 20))
         height: body.implicitHeight + 44
         focus: true
-        NumberAnimation { id: pop; target: keys; property: "scale"; from: 0.94; to: 1; duration: 140; easing.type: Easing.OutCubic }
+        enabled: lifecycle.interactive
+        opacity: lifecycle.progress
+        scale: Theme.fullMotion ? 0.96 + 0.04 * lifecycle.progress : 1
 
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Escape) win.cancel()
@@ -94,7 +102,7 @@ PanelWindow {
             source: Assets.ui("core_" + frame)
             opacity: 0.85
             visible: status === Image.Ready && !Theme.stealth
-            Timer { interval: 260; repeat: true; running: win.shown; onTriggered: core.frame = (core.frame + 1) % 4 }
+            Timer { interval: 260; repeat: true; running: win.shown && !Effects.onBattery && Effects.enabled("static"); onTriggered: core.frame = (core.frame + 1) % 4 }
         }
         Image {
             anchors.centerIn: parent
@@ -103,7 +111,7 @@ PanelWindow {
             fillMode: Image.PreserveAspectFit
             opacity: !Theme.stealth && win.pending >= 0 && win.actions[win.pending].cmd.indexOf("systemctl") === 0 ? 0.20 : 0
             visible: opacity > 0
-            Behavior on opacity { NumberAnimation { duration: 300 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.surfaceDuration } }
         }
         StaticBurst { id: burst; anchors.fill: parent; anchors.margins: 1 }
         TapHandler { }
@@ -121,9 +129,9 @@ PanelWindow {
                     Text {
                         text: Theme.t("OVERWATCH DIRECTIVES", "Session")
                         color: Theme.white
-                        font.family: Theme.label; font.pixelSize: 16; font.weight: Font.Bold; font.letterSpacing: 2
+                        font.family: Theme.label; font.pixelSize: Math.round(16 * Theme.textScale); font.weight: Font.Bold; font.letterSpacing: 2
                     }
-                    DecodeText { target: Theme.t("SELECT DIRECTIVE FOR THIS UNIT", "Choose an action"); color: Theme.muted; font.pixelSize: 10 }
+                    DecodeText { decorative: true; target: Theme.t("SELECT DIRECTIVE FOR THIS UNIT", "Choose an action"); color: Theme.muted; font.pixelSize: Math.round(10 * Theme.textScale) }
                 }
             }
             Item { width: 1; height: 6 }
@@ -152,19 +160,19 @@ PanelWindow {
                         anchors { left: parent.left; leftMargin: 14; verticalCenter: parent.verticalCenter }
                         text: "0" + (row.index + 1)
                         color: row.current ? row.tone : Theme.muted
-                        font.family: Theme.mono; font.pixelSize: 13
+                        font.family: Theme.mono; font.pixelSize: Math.round(13 * Theme.textScale)
                     }
                     Text {
                         anchors { left: key.right; leftMargin: 16; verticalCenter: parent.verticalCenter }
                         text: Theme.t(row.modelData.verb, row.modelData.plain)
                         color: row.modelData.danger ? Theme.red : Theme.white
-                        font.family: Theme.label; font.pixelSize: 17; font.weight: Theme.stealth ? Font.Medium : Font.Bold; font.letterSpacing: Theme.stealth ? 0 : 2
+                        font.family: Theme.label; font.pixelSize: Math.round(17 * Theme.textScale); font.weight: Theme.stealth ? Font.Medium : Font.Bold; font.letterSpacing: Theme.stealth ? 0 : 2
                     }
                     Text {
                         anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
                         text: row.counting ? Theme.t("IN " + win.remaining + "  //  ESC TO ABORT", "in " + win.remaining + "s, Esc to cancel") : Theme.t(row.modelData.plain.toUpperCase(), "")
                         color: row.counting ? row.tone : Theme.muted
-                        font.family: Theme.mono; font.pixelSize: 12
+                        font.family: Theme.mono; font.pixelSize: Math.round(12 * Theme.textScale)
                     }
                     HoverHandler { onHoveredChanged: if (hovered && win.pending < 0) win.current = row.index }
                     TapHandler { onTapped: win.choose(row.index) }

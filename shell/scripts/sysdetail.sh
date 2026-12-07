@@ -25,14 +25,16 @@ gpu)
         echo "TEMP     $(temp amdgpu) C"
     done
     echo
-    echo "GEFORCE RTX 5060 (discrete)"
+    echo "NVIDIA graphics (discrete)"
     nv=$(ls -d /sys/bus/pci/devices/*/ 2>/dev/null | while read -r p; do [ "$(cat $p/vendor 2>/dev/null)" = 0x10de ] && [ "$(cat $p/class 2>/dev/null | cut -c1-4)" = 0x03 ] && echo $p && break; done)
     st=$(cat "${nv}power/runtime_status" 2>/dev/null)
-    if [ "$st" = active ]; then
+    if [ -z "$nv" ]; then echo "STATE    unavailable (no NVIDIA device)"
+    elif [ "$st" = active ]; then
         # only query the card when it is already awake, so hovering never wakes it
         nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits 2>/dev/null |
             awk -F', ' '{printf "LOAD     %s%%\nVRAM     %s / %s MiB\nTEMP     %s C\nPOWER    %s W\n", $1, $2, $3, $4, $5}'
-    else
+    elif [ "$st" = suspended ]; then
         echo "STATE    asleep (saving power)"
+    else echo "STATE    unavailable"
     fi ;;
 esac

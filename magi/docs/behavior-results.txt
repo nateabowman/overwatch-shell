@@ -1,0 +1,22 @@
+  INFO: Launching config: "/tmp/magi-behavior-efda96e_/shell/behavior-tests.qml"
+  INFO: Shell ID: "0d539ca1e9f2776b335e502149c9609a" Path ID "0d539ca1e9f2776b335e502149c9609a"
+  INFO: Saving logs to "/tmp/magi-behavior-efda96e_/RUNTIME/quickshell/by-id/0of5w2eimt/log.qslog"
+ DEBUG qml: ASSERT PASS Unavailable reading
+ DEBUG qml: ASSERT PASS Stale reading
+ DEBUG qml: ASSERT PASS Current reading
+ DEBUG qml: ASSERT PASS Invoking monitor
+ DEBUG qml: ASSERT PASS Hotplug fallback
+ DEBUG qml: ASSERT PASS No monitor
+ DEBUG qml: ASSERT PASS Stable identity order
+ DEBUG qml: ASSERT PASS Preserved station ID
+ DEBUG qml: ASSERT PASS Closed window removed
+ DEBUG qml: ASSERT PASS Invalid IPC rejected
+ DEBUG qml: ASSERT PASS Quiet persisted snapshot
+ DEBUG qml: ASSERT PASS Critical bypass default disabled
+ DEBUG qml: ASSERT PASS Locked IPC rejected
+ DEBUG qml: ASSERT PASS Actual lock status
+  INFO: Configuration Loaded
+ DEBUG qml: ASSERT PASS Operation failure visible
+ DEBUG qml: ASSERT PASS Serialized queue advances after failure
+ DEBUG qml: ASSERT PASS Initialization deadline
+ DEBUG qml: BEHAVIOR COMPLETE 17

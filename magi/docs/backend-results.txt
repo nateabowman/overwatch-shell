@@ -1,0 +1,32 @@
+test_argv (test_backend.Actions.test_argv) ... ok
+test_fixture_blocks_mutation (test_backend.Actions.test_fixture_blocks_mutation) ... ok
+test_reject_injection (test_backend.Actions.test_reject_injection) ... ok
+test_sleep_guard_fixture_blocks (test_backend.Actions.test_sleep_guard_fixture_blocks) ... ok
+test_dry_run (test_backend.Installation.test_dry_run) ... ok
+test_preserve_edits (test_backend.Installation.test_preserve_edits) ... ok
+test_root_integrations (test_backend.Installation.test_root_integrations) ... ok
+test_transaction_failure_restores (test_backend.Installation.test_transaction_failure_restores) ... ok
+test_twice_uninstall (test_backend.Installation.test_twice_uninstall) ... ok
+test_wire_conflict (test_backend.Installation.test_wire_conflict) ... ok
+test_wire_restore (test_backend.Installation.test_wire_restore) ... ok
+test_atomic_failure_preserves_original (test_backend.Preferences.test_atomic_failure_preserves_original) ... ok
+test_default_safe (test_backend.Preferences.test_default_safe) ... ok
+test_duplicate_and_size (test_backend.Preferences.test_duplicate_and_size) ... ok
+test_gpu_sysfs (test_backend.Preferences.test_gpu_sysfs) ... ok
+test_invalid_candidates (test_backend.Preferences.test_invalid_candidates) ... ok
+test_invalid_idle_order (test_backend.Preferences.test_invalid_idle_order) ... ok
+test_protocol_failure_recovers (test_backend.Preferences.test_protocol_failure_recovers) ... ok
+test_save_recovery (test_backend.Preferences.test_save_recovery) ... ok
+test_station_ids (test_backend.Preferences.test_station_ids) ... ok
+test_unknown_and_version (test_backend.Preferences.test_unknown_and_version) ... ok
+test_cpu_guest_not_double_counted (test_backend.Telemetry.test_cpu_guest_not_double_counted) ... ok
+test_memory (test_backend.Telemetry.test_memory) ... ok
+test_missing_reading (test_backend.Telemetry.test_missing_reading) ... ok
+test_network_rates (test_backend.Telemetry.test_network_rates) ... ok
+test_subprocess_timeout (test_backend.Telemetry.test_subprocess_timeout) ... ok
+test_warmup_and_reset (test_backend.Telemetry.test_warmup_and_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.198s
+
+OK

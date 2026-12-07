@@ -35,8 +35,12 @@ Singleton {
     }
 
     function ui(name) { return "file://" + dir + "ui/" + name + ".png" }
-    readonly property string wallpaperSource: wallpaper > 0 && wallpaper <= wallpapers.length ? "file://" + wallpapers[wallpaper - 1]
-        : (citadel !== "" ? "file://" + citadel : "")
+    function wallpaperFor(name) {
+        var override = Preferences.monitors[name]
+        var index = override && override.wallpaper !== undefined ? override.wallpaper : wallpaper
+        return index > 0 && index <= wallpapers.length ? "file://" + wallpapers[index - 1] : (citadel !== "" ? "file://" + citadel : "")
+    }
+    readonly property string wallpaperSource: wallpaperFor("")
 
     FileView {
         path: root.dir + "wallpapers.txt"
@@ -44,21 +48,30 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             root.wallpapers = text().split("\n").filter(l => l.length > 0)
-            if (root.backdropMode !== "fixed") root.shuffle()
+            if (Preferences.ready && root.backdropMode !== "fixed") root.shuffle()
         }
     }
-    FileView {
-        id: store
-        path: Quickshell.env("HOME") + "/.local/state/overwatch/state.json"
-        blockLoading: true
-        onAdapterUpdated: writeAdapter()
-        onLoadFailed: error => { if (error === FileViewError.FileNotFound) writeAdapter() }
-        JsonAdapter {
-            id: saved
-            property int wallpaper: 0
-            property int soundLevel: 2
-            property bool stealth: false
-            property string backdropMode: "random"
+    // Compatibility aliases: asset consumers keep their existing API while the
+    // preference service owns validation, XDG paths and persistence.
+    QtObject {
+        id: saved
+        property int wallpaper: Preferences.appearance.wallpaper
+        property int soundLevel: Preferences.sound.level
+        property bool stealth: Preferences.appearance.stealth
+        property string backdropMode: Preferences.appearance.backdropMode
+        onWallpaperChanged: Preferences.set("appearance", "wallpaper", wallpaper)
+        onSoundLevelChanged: Preferences.set("sound", "level", soundLevel)
+        onStealthChanged: Preferences.set("appearance", "stealth", stealth)
+        onBackdropModeChanged: Preferences.set("appearance", "backdropMode", backdropMode)
+    }
+    Connections {
+        target: Preferences
+        function onReadyChanged() { if (Preferences.ready && root.wallpapers.length && root.backdropMode !== "fixed") root.shuffle() }
+        function onValuesChanged() {
+            saved.wallpaper = Preferences.appearance.wallpaper
+            saved.soundLevel = Preferences.sound.level
+            saved.stealth = Preferences.appearance.stealth
+            saved.backdropMode = Preferences.appearance.backdropMode
         }
     }
 }

@@ -5,3 +5,15 @@ shell/assets/claw.svg
 shell/boot/plymouth/overwatch/bg*.png
 shell/boot/plymouth/overwatch/logo.png
 shell/boot/limine/overwatch-limine.png
+
+# Local validation output
+tests/qmllint.log
+
+# Generated local verification and machine state
+*.log
+docs/**/*.json
+docs/*.json
+docs/**/*.png
+docs/*.png
+magi/docs/**/*.png
+magi/docs/**/*.json

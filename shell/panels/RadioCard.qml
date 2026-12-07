@@ -6,6 +6,8 @@ import qs.services
 Column {
     spacing: 6
     visible: Radio.tracks.length > 0 && !Theme.stealth
+    StatusView { width: parent.width; message: Radio.error; visible: Radio.error.length>0 }
+    Slider { width: parent.width; accessibleName: "Radio volume"; value: Radio.volume/100; onMoved: value => Radio.volume=Math.round(value*100) }
     Label { text: "CITY 17 BROADCAST  //  " + Radio.tracks.length + " RECORDINGS" }
     Item {
         width: parent.width; height: 44
@@ -15,7 +17,7 @@ Column {
             target: Radio.playing ? Radio.title.toUpperCase() : "TRANSMITTER IDLE"
             color: Radio.playing ? Theme.white : Theme.muted
             elide: Text.ElideRight
-            font.pixelSize: 12
+            font.pixelSize: Math.round(12 * Theme.textScale)
         }
         Row {
             id: buttons
@@ -23,14 +25,10 @@ Column {
             spacing: 6
             Repeater {
                 model: [ { t: Radio.playing ? "HALT" : "TRANSMIT", f: () => Radio.toggle() }, { t: "NEXT", f: () => Radio.next() } ]
-                delegate: Item {
-                    id: btn
+                delegate: Button {
                     required property var modelData
-                    width: lbl.implicitWidth + 16; height: 26
-                    Chamfer { anchors.fill: parent; cut: 5; tr: false; bl: false; fillColor: bh.hovered ? Theme.fill : "transparent"; strokeColor: Theme.tealDim }
-                    Label { id: lbl; anchors.centerIn: parent; text: btn.modelData.t; color: Theme.teal }
-                    HoverHandler { id: bh; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { onTapped: { Shell.fx("click"); btn.modelData.f() } }
+                    text: modelData.t
+                    onClicked: modelData.f()
                 }
             }
         }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600" viewBox="0 0 2560 1600">
+<defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#26221d" stroke-width="1"/></pattern></defs>
+<rect width="2560" height="1600" fill="#0c0d0e"/><rect width="2560" height="1600" fill="url(#grid)"/>
+<g fill="none" stroke="#8d5127" stroke-width="2"><path d="M1000 240h640l320 560-320 560h-640L680 800z"/><path d="M1050 326h540l270 474-270 474h-540L780 800z"/><path d="M1320 326v474l-410 238m410-238 410 238"/><path d="M1960 800h350v390h140M680 800H410V450H220"/></g>
+<g fill="#c27a3e" font-family="monospace" font-size="22"><text x="1260" y="760">MAGI</text><text x="1280" y="790" font-size="12">OBSERVATION</text><text x="920" y="1100">01 / COMPUTE</text><text x="1430" y="1100">02 / CONNECTIVITY</text><text x="1170" y="490">03 / SESSION</text><text x="2120" y="1480">NERV / OPERATIONS</text></g>
+<path d="M140 1450h700m-700 20h240" stroke="#f18b36" stroke-width="4"/>
+</svg>

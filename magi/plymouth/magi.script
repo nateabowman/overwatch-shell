@@ -1,0 +1,30 @@
+Window.SetBackgroundTopColor(0.047,0.051,0.055);
+Window.SetBackgroundBottomColor(0.047,0.051,0.055);
+emblem = Sprite(Image("diagram.png"));
+emblem.SetX(Window.GetWidth()/2 - 320);
+emblem.SetY(Window.GetHeight()/2 - 300);
+label = Sprite();
+label.SetImage(Image.Text("NERV / MAGI     SYSTEM START", 0.94, 0.55, 0.21));
+label.SetX(Window.GetWidth()/2 - label.GetImage().GetWidth()/2);
+label.SetY(Window.GetHeight()/2 + 85);
+progress = Sprite();
+message = Sprite();
+fun update_progress(duration, fraction) {
+    progress.SetImage(Image.Text("BOOT PROGRESS  " + Math.Int(fraction*100) + "%", 0.96, 0.93, 0.89));
+    progress.SetX(Window.GetWidth()/2 - progress.GetImage().GetWidth()/2);
+    progress.SetY(Window.GetHeight()/2 + 120);
+}
+fun update_message(text) {
+    message.SetImage(Image.Text(text, 0.71, 0.68, 0.63));
+    message.SetX(Window.GetWidth()/2 - message.GetImage().GetWidth()/2);
+    message.SetY(Window.GetHeight()/2 + 160);
+}
+fun display_password(prompt, bullets) { update_message(prompt + " " + bullets); }
+Plymouth.SetBootProgressFunction(update_progress);
+Plymouth.SetUpdateStatusFunction(update_message);
+Plymouth.SetDisplayMessageFunction(update_message);
+fun display_question(prompt, entry) { update_message(prompt + " " + entry); }
+fun display_normal() { update_message(""); }
+Plymouth.SetDisplayQuestionFunction(display_question);
+Plymouth.SetDisplayNormalFunction(display_normal);
+Plymouth.SetDisplayPasswordFunction(display_password);

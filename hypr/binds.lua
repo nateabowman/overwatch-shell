@@ -14,6 +14,11 @@ hl.bind(mainMod .. " + period",      sh("emoji"))             -- glyph index
 hl.bind(mainMod .. " + L",           sh("lock"))              -- seal sector
 hl.bind(mainMod .. " + SHIFT + L",   sh("lock-test"))         -- trial lock, releases itself after 30s
 hl.bind(mainMod .. " + ALT + C",     sh("session"))           -- lock / log out / suspend / reboot / shut down
+hl.bind(mainMod .. " + G",           sh("overview"))          -- workspace and window overview
+hl.bind(mainMod .. " + Comma",       sh("calendar"))          -- calendar and world clocks
+hl.bind(mainMod .. " + SHIFT + R",   sh("recording start"))  -- start screen recording
+hl.bind(mainMod .. " + CONTROL + SHIFT + R", sh("recording stop")) -- stop recording
+hl.bind(mainMod .. " + SHIFT + D",   sh("diagnostics"))      -- dependencies and preferences
 hl.bind(mainMod .. " + SHIFT + W",   sh("wallpaper"))         -- next backdrop (previous: SUPER+CTRL+SHIFT+W, in stacking.lua)
 hl.bind(mainMod .. " + SHIFT + O",   sh("scanlines"))
 hl.bind(mainMod .. " + SHIFT + M",   sh("sounds"))            -- all sounds / effects only / silent

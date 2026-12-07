@@ -1,42 +1,44 @@
 import QtQuick
 import qs.core
+import qs.services
 
-// Text that resolves left to right out of scrambled glyphs whenever `target` changes.
+// Decorative copy only. Accessible text always exposes the complete heading.
 Text {
     id: root
     property string target: ""
     property int stepMs: 22
     property int charsPerStep: 2
-    property int _shown: 0
-    readonly property string _glyphs: "#/\\<>[]{}=+-_|:;01XKZV"
-
+    property bool decorative: false
+    property int revealed: 0
+    property string rendered: ""
+    readonly property bool animate: decorative && Effects.enabled("decode") && visible
+    text: animate ? rendered : target
+    Accessible.name: target
+    textFormat: Text.PlainText
     color: Theme.text
     font.family: Theme.mono
-    font.pixelSize: 13
-    textFormat: Text.PlainText
-
-    function _render() {
-        if (Theme.stealth) { text = target; return }
-        var out = target.substring(0, _shown)
-        var n = Math.min(target.length - _shown, 6)
-        for (var i = 0; i < n; i++) {
-            var c = target.charAt(_shown + i)
-            out += c === " " ? " " : _glyphs.charAt(Math.floor(Math.random() * _glyphs.length))
-        }
-        text = out
+    font.pixelSize: Theme.secondarySize
+    function restart() {
+        tick.stop()
+        revealed=0
+        rendered=target
+        if (animate && target.length) { render(); tick.start() }
     }
-
-    onTargetChanged: { _shown = 0; _render(); tick.restart() }
-    Component.onCompleted: { _shown = 0; _render(); tick.restart() }
-
+    function render() {
+        var glyphs="#/<>[]{}=+-_|:;01XKZV", tail=""
+        for (var i=revealed;i<Math.min(target.length,revealed+6);i++) tail+=target[i]===" " ? " " : glyphs[Math.floor(Math.random()*glyphs.length)]
+        rendered=target.slice(0,revealed)+tail
+    }
+    onTargetChanged: restart()
+    onAnimateChanged: restart()
+    Component.onCompleted: restart()
     Timer {
-        id: tick
-        interval: root.stepMs
-        repeat: true
+        id: tick; interval: Math.max(10,root.stepMs); repeat: true
         onTriggered: {
-            root._shown = Math.min(root.target.length, root._shown + root.charsPerStep)
-            root._render()
-            if (root._shown >= root.target.length) stop()
+            // Finish even long headings within roughly half a second.
+            root.revealed=Math.min(root.target.length,root.revealed+Math.max(1,root.charsPerStep,Math.ceil(root.target.length/24)))
+            root.render()
+            if (root.revealed>=root.target.length) stop()
         }
     }
 }

@@ -34,9 +34,9 @@ PanelWindow {
             try {
                 var j = JSON.parse(buf)
                 var onScreen = j.address && j.monitor !== undefined && j.mapped !== false
-                win.has = !!onScreen
-                if (!onScreen) return
                 var mon = win.screen
+                win.has = !!onScreen && !!mon && j.at[0] < mon.x + mon.width && j.at[0] + j.size[0] > mon.x && j.at[1] < mon.y + mon.height && j.at[1] + j.size[1] > mon.y
+                if (!win.has) return
                 win.full = j.fullscreen > 0
                 win.covered = j.fullscreen === 2
                 win.wx = j.at[0] - (mon ? mon.x : 0)
@@ -73,10 +73,10 @@ PanelWindow {
         visible: win.has && !win.full && Shell.open === "" && !Theme.stealth
         x: win.wx - pad; y: win.wy - pad
         width: win.ww + pad * 2; height: win.wh + pad * 2
-        Behavior on x { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
-        Behavior on y { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
-        Behavior on width { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
-        Behavior on height { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
+        Behavior on x { NumberAnimation { duration: Theme.fullMotion ? Theme.feedbackDuration : 0; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: Theme.fullMotion ? Theme.feedbackDuration : 0; easing.type: Easing.OutCubic } }
+        Behavior on width { NumberAnimation { duration: Theme.fullMotion ? Theme.feedbackDuration : 0; easing.type: Easing.OutCubic } }
+        Behavior on height { NumberAnimation { duration: Theme.fullMotion ? Theme.feedbackDuration : 0; easing.type: Easing.OutCubic } }
 
         Repeater {
             model: 4
@@ -96,11 +96,11 @@ PanelWindow {
     // Scanlines
     ShaderEffect {
         anchors.fill: parent
-        visible: Shell.scanlines && !win.covered && !Theme.stealth
+        visible: Effects.enabled("scanlines") && !win.covered
         property real time: 0
         property real lines: height / 2
         fragmentShader: Qt.resolvedUrl("scan.frag.qsb")
-        Timer { interval: 110; repeat: true; running: parent.visible; onTriggered: parent.time += 0.11 }
+        Timer { interval: 110; repeat: true; running: parent.visible && Effects.enabled("scanlines"); onTriggered: parent.time += 0.11 }
     }
 
     // Idle broadcast: shown for the minute before the screen locks; any input clears it
@@ -109,7 +109,7 @@ PanelWindow {
         color: Qt.rgba(0.01, 0.02, 0.03, 0.82)
         opacity: Shell.idleDim ? 1 : 0
         visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: 600 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.surfaceDuration } }
         Image {
             id: noise
             property int tick: 0
@@ -119,7 +119,7 @@ PanelWindow {
             fillMode: Image.Tile
             smooth: false
             opacity: 0.10
-            Timer { interval: 70; repeat: true; running: Shell.idleDim && !Theme.stealth; onTriggered: noise.tick = (noise.tick + 1) % 4 }
+            Timer { interval: 70; repeat: true; running: Shell.idleDim && !Effects.onBattery && Effects.enabled("static"); onTriggered: noise.tick = (noise.tick + 1) % 4 }
         }
         Column {
             anchors.centerIn: parent
@@ -146,7 +146,7 @@ PanelWindow {
         anchors.fill: parent
         color: "white"
         opacity: 0
-        NumberAnimation { id: flashAnim; target: flash; property: "opacity"; from: 0.85; to: 0; duration: 300; easing.type: Easing.OutQuad }
+        NumberAnimation { id: flashAnim; target: flash; property: "opacity"; from: 0.85; to: 0; duration: Theme.feedbackDuration; easing.type: Easing.OutQuad }
         Connections { target: Shell; function onFlash() { flashAnim.restart() } }
     }
 }

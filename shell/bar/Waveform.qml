@@ -10,7 +10,7 @@ Item {
     id: root
     readonly property int bars: 16
     property var levels: []
-    readonly property bool active: !Theme.stealth && (Radio.playing || Mpris.players.values.some(p => p.isPlaying))
+    readonly property bool active: Effects.enabled("waveform") && (Radio.playing || Mpris.players.values.some(p => p.isPlaying))
     visible: active && levels.length > 0
     implicitWidth: visible ? bars * 4 + 4 : 0
     implicitHeight: 16

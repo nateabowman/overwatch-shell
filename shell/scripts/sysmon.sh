@@ -10,10 +10,12 @@ while :; do
     t=$((u+n+s+i+w+q+sq+st)); id=$((i+w)); dt=$((t-pt))
     cpu=$(( dt > 0 ? 100*(dt-(id-pi))/dt : 0 )); pt=$t; pi=$id
     mem=$(awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}END{printf "%d",100*(t-a)/t}' /proc/meminfo)
-    gpu=0; [ -n "$gpuf" ] && read -r gpu < "$gpuf"
+    gpu=-1; [ -n "$gpuf" ] && read -r gpu < "$gpuf"
     if (( k % 5 == 0 )); then
-        net=$(nmcli -t -f TYPE,STATE,CONNECTION device 2>/dev/null | awk -F: '$2=="connected" && $1!="loopback"{print $1":"$3; exit}')
+        if status=$(nmcli -t -f TYPE,STATE,CONNECTION device 2>/dev/null); then
+        net=$(printf '%s\n' "$status" | awk -F: '$2=="connected" && $1!="loopback"{print $1":"$3; exit}')
+        else net="unavailable:"; fi
     fi
     k=$((k+1))
-    echo "$cpu $mem ${gpu:-0} ${net:-none:}"
+    echo "$cpu $mem ${gpu:--1} ${net:-none:}"
 done

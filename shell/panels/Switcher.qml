@@ -12,6 +12,9 @@ PanelWindow {
     readonly property bool shown: Shell.open === "switcher"
     property var items: []
     property int current: 0
+    property string originMonitor: ""
+    screen: Shell.screenNamed(originMonitor)
+    Connections { target: Shell; function onOpenChanged() { if (win.shown) win.originMonitor = Shell.panelMonitor } }
     visible: shown
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
@@ -22,7 +25,9 @@ PanelWindow {
 
     onShownChanged: {
         if (!shown) return
-        items = Hyprland.toplevels.values.filter(t => (t.title || t.wayland) && Windows.hidden.indexOf("0x" + t.address) < 0)
+        // most recently used first, so one Tab lands on the previous window
+        var rank = t => Windows.byAddress["0x" + t.address].focus
+        items = Hyprland.toplevels.values.filter(t => Windows.byAddress["0x" + t.address] !== undefined).sort((a, b) => rank(a) - rank(b))
         current = items.length > 1 ? 1 : 0
         keys.forceActiveFocus()
     }
@@ -124,8 +129,18 @@ PanelWindow {
                             color: Theme.muted
                             font.family: Theme.mono; font.pixelSize: 10
                         }
-                        HoverHandler { cursorShape: Qt.PointingHandCursor; onHoveredChanged: if (hovered) win.current = cell.index }
-                        TapHandler { onTapped: win.pick(cell.index) }
+                        // Select on pointer movement only: a pointer that happens to rest on a
+                        // feed when the switcher opens must not override the preselected window.
+                        HoverHandler {
+                            property point entered
+                            cursorShape: Qt.PointingHandCursor
+                            onHoveredChanged: if (hovered) entered = point.scenePosition
+                            onPointChanged: {
+                                var p = point.scenePosition
+                                if (hovered && win.current !== cell.index && Math.abs(p.x - entered.x) + Math.abs(p.y - entered.y) > 3) win.current = cell.index
+                            }
+                        }
+                        TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: win.pick(cell.index) }
                     }
                 }
             }

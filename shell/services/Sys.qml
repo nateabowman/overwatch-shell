@@ -6,10 +6,13 @@ import QtQuick
 // CPU, memory and network state, fed by scripts/sysmon.sh.
 Singleton {
     id: root
-    property int cpu: 0
-    property int mem: 0
-    property int gpu: 0
-    property string netType: "none"
+    property int cpu: -1
+    property int mem: -1
+    property int gpu: -1
+    property double measuredAt: 0
+    property bool stale: true
+    Timer { interval: 5000; repeat: true; running: true; onTriggered: root.stale = Date.now() - root.measuredAt > 15000 }
+    property string netType: "unavailable"
     property string netName: ""
     // While demo/owdemo records, network and device names are shown as stand-ins
     // (the file below exists only during a take). Nothing but the displayed text changes.
@@ -40,15 +43,16 @@ Singleton {
         command: ["bash", Qt.resolvedUrl("../scripts/sysmon.sh").toString().replace("file://", "")]
         stdout: SplitParser {
             onRead: line => {
-                var m = line.match(/^(\d+) (\d+) (\d+) ([^:]*):(.*)$/)
+                var m = line.match(/^(-?\d+) (-?\d+) (-?\d+) ([^:]*):(.*)$/)
                 if (!m) return
+                root.measuredAt = Date.now(); root.stale = false
                 root.cpu = parseInt(m[1])
                 root.mem = parseInt(m[2])
                 root.gpu = parseInt(m[3])
                 root.netType = m[4]
                 root.netName = m[5]
-                root.cpuHist = root._push(root.cpuHist, root.cpu)
-                root.memHist = root._push(root.memHist, root.mem)
+                if (root.cpu >= 0) root.cpuHist = root._push(root.cpuHist, root.cpu)
+                if (root.mem >= 0) root.memHist = root._push(root.memHist, root.mem)
             }
         }
     }

@@ -8,7 +8,10 @@ import qs.services
 // Hover card under the bar with live detail for CPU, memory or GPU.
 PanelWindow {
     id: win
-    readonly property bool shown: Shell.detail !== ""
+    // Use the owning Variants screen name directly. Reading PanelWindow.screen
+    // back inside its visible binding produces a screen/visible binding loop.
+    property string monitorName: ""
+    readonly property bool shown: Shell.detail !== "" && (monitorName === "" || monitorName === Shell.detailMonitor)
     property var lines: []
     visible: shown && lines.length > 0
     anchors { top: true; left: true }

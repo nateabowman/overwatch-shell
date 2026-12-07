@@ -8,11 +8,11 @@ import qs.services
 // Apps that inhibit idle (video, games) are respected; caffeine switches it all off.
 Scope {
     id: root
-    property int dimAfter: 240
-    property int lockAfter: 300
-    property int offAfter: 360
-    property int sleepAfter: 1200
-    readonly property bool armed: !Shell.caffeine
+    property int dimAfter: Preferences.idle.dimAfter
+    property int lockAfter: Preferences.idle.lockAfter
+    property int offAfter: Preferences.idle.offAfter
+    property int sleepAfter: Preferences.idle.sleepAfter
+    readonly property bool armed: Preferences.ready && Preferences.idle.enabled && !Shell.caffeine
 
     IdleMonitor {
         enabled: root.armed; timeout: root.dimAfter; respectInhibitors: true
@@ -28,7 +28,7 @@ Scope {
     }
     IdleMonitor {
         enabled: root.armed && UPower.onBattery; timeout: root.sleepAfter; respectInhibitors: true
-        onIsIdleChanged: if (isIdle) Quickshell.execDetached(["systemctl", "suspend"])
+        onIsIdleChanged: if (isIdle) Session.run("suspend")
     }
     Connections { target: Shell; function onLockedChanged() { if (Shell.locked) Shell.idleDim = false } }
 }

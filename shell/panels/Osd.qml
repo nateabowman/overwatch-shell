@@ -6,7 +6,10 @@ import qs.services
 
 // Segmented level readout for volume and brightness.
 PanelWindow {
-    visible: Shell.osdVisible
+    id: win
+    screen: Shell.osdScreen
+    PanelLifecycle { id: lifecycle; requested: Shell.osdVisible && !Shell.locked }
+    visible: lifecycle.retained
     anchors.bottom: true
     margins.bottom: 70
     implicitWidth: 330
@@ -16,8 +19,9 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "overwatch-osd"
 
-    Chamfer { anchors.fill: parent; cut: 9; tr: false; bl: false; fillColor: Theme.panelSolid }
+    Chamfer { opacity: lifecycle.progress; anchors.fill: parent; cut: 9; tr: false; bl: false; fillColor: Theme.panelSolid }
     Row {
+        opacity: lifecycle.progress
         anchors.centerIn: parent
         spacing: 12
         Label { text: Shell.osdLabel; width: 72; anchors.verticalCenter: parent.verticalCenter }
@@ -40,7 +44,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             text: Shell.osdMuted ? "MUTE" : Math.round(Shell.osdValue * 100) + "%"
             color: Shell.osdMuted ? Theme.amber : Theme.white
-            font.family: Theme.mono; font.pixelSize: 13
+            font.family: Theme.mono; font.pixelSize: Math.round(13 * Theme.textScale)
         }
     }
 }

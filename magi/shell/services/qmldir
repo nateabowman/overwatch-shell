@@ -1,0 +1,7 @@
+singleton Preferences 1.0 Preferences.qml
+singleton Operations 1.0 Operations.qml
+singleton Magi 1.0 Magi.qml
+singleton Telemetry 1.0 Telemetry.qml
+singleton Windows 1.0 Windows.qml
+singleton Devices 1.0 Devices.qml
+singleton Notifications 1.0 Notifications.qml

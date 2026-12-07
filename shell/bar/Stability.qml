@@ -6,7 +6,7 @@ import qs.core
 Row {
     id: root
     readonly property var dev: UPower.displayDevice
-    readonly property int pct: dev ? Math.round(dev.percentage * 100) : 0
+    readonly property int pct: dev ? Math.round(dev.percentage * 100) : -1
     readonly property bool charging: !UPower.onBattery
     readonly property color tone: pct <= 7 ? Theme.red : (pct <= 15 ? Theme.amber : Theme.teal)
     spacing: 6
@@ -34,7 +34,7 @@ Row {
     }
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: root.pct + "%" + (root.charging ? "+" : "")
+        text: root.pct < 0 ? "—" : root.pct + "%" + (root.charging ? "+" : "")
         color: root.tone
         font.family: Theme.mono
         font.pixelSize: 13

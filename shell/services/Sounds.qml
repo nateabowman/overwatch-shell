@@ -16,13 +16,16 @@ Singleton {
     property bool ready: false
     property real lastLight: 0
     property real lastVoice: 0
+    property real lastFlash: 0
+    property var lastPlayed: ({})
     property bool warned: false
-    readonly property int battery: UPower.displayDevice ? Math.round(UPower.displayDevice.percentage * 100) : 100
+    readonly property int battery: UPower.displayDevice && UPower.displayDevice.isPresent ? Math.round(UPower.displayDevice.percentage * 100) : -1
 
     function init() { scan.running = true }
     // Blink the keyboard backlight three times, then return to the saved colour (not in stealth)
     function kbdFlash(hex) {
-        if (Assets.stealth) return
+        if (Assets.stealth || !Effects.enabled("static") || Date.now()-lastFlash<5000) return
+        lastFlash=Date.now()
         var k = Qt.resolvedUrl("../scripts/owkbd").toString().replace("file://", "")
         var s = Quickshell.env("HOME") + "/.local/state/overwatch/kbd"
         Quickshell.execDetached(["sh", "-c", "c=$(cat '" + s + "' 2>/dev/null || echo 5fd7e8); for i in 1 2 3; do '" + k + "' " + hex + "; sleep 0.25; '" + k + "' off; sleep 0.15; done; '" + k + "' \"$c\""])
@@ -30,10 +33,12 @@ Singleton {
 
     function play(name, volume) {
         var level = Assets.soundLevel
-        if (Assets.stealth || level <= 0 || !have[name]) return
-        var extra = name.startsWith("voice_") || name.startsWith("amb_")
-        if (extra && level < 2) return
+        if (Assets.stealth || level <= 0 || Preferences.sound.volume<=0 || !have[name]) return
+        var kind = name.startsWith("voice_") ? "voice" : name.startsWith("amb_") ? "ambient" : "sounds"
+        if (!Effects.enabled(kind)) return
         var now = Date.now()
+        if (now-(lastPlayed[name] || 0)<(name==="alert" ? 1000 : 100)) return
+        var played=Object.assign({},lastPlayed); played[name]=now; lastPlayed=played
         if (name === "hover" || name === "move") {       // no machine-gunning
             if (now - lastLight < 110) return
             lastLight = now
@@ -43,7 +48,7 @@ Singleton {
             lastVoice = now
         }
         var i = Math.floor(Math.random() * have[name])
-        Quickshell.execDetached(["pw-play", "--volume", String(volume || 0.45), dir + name + "." + i + ".wav"])
+        Quickshell.execDetached(["pw-play", "--volume", String((volume === undefined ? 0.45 : volume) * Preferences.sound.volume), dir + name + "." + i + ".wav"])
     }
 
     Process {
@@ -62,15 +67,27 @@ Singleton {
             if (running) { found = ({}); greeted = false; return }
             root.have = found
             root.ready = true
-            if (!greeted) { root.play("login", 0.5); root.play("voice_login", 0.5) }
+            root.greet()
         }
     }
 
-    // Forcefield hum while the screen is locked
-    Process {
-        running: Shell.locked && !Assets.stealth && Assets.soundLevel >= 2 && !!root.have["amb_lock"]
-        command: ["sh", "-c", "trap 'kill $p 2>/dev/null; exit 0' TERM INT; while :; do pw-play --volume 0.10 '" + root.dir + "amb_lock.0.wav' & p=$!; wait $p; done"]
+    property bool greetingPlayed: false
+    function greet() {
+        if (!ready || !Preferences.ready || Preferences.tools["pw-play"]===undefined || scan.greeted || greetingPlayed) return
+        greetingPlayed=true
+        play("login",0.5); play("voice_login",0.5)
     }
+    Connections { target: Preferences; function onReadyChanged() { root.greet() } function onToolsChanged() { root.greet() } }
+
+    // Own one player at a time; ambient audio stops on battery or dismissal.
+    readonly property bool humWanted: Effects.enabled("ambient") && Shell.locked && !!root.have["amb_lock"]
+    onHumWantedChanged: { humRestart.stop(); hum.running=humWanted }
+    Process {
+        id: hum
+        command: ["pw-play","--volume",String(0.10*Preferences.sound.volume),root.dir+"amb_lock.0.wav"]
+        onExited: (code,status) => { if (code===0 && root.humWanted) humRestart.restart() }
+    }
+    Timer { id: humRestart; interval: 100; onTriggered: hum.running=root.humWanted }
 
     Connections {
         target: Notifs
@@ -104,6 +121,6 @@ Singleton {
         }
     }
     onBatteryChanged: {
-        if (UPower.onBattery && battery <= 10 && !warned) { warned = true; play("lowpower", 0.5); kbdFlash("ffb347") }
+        if (UPower.onBattery && battery >= 0 && battery <= 10 && !warned) { warned = true; play("lowpower", 0.5); kbdFlash("ffb347") }
     }
 }

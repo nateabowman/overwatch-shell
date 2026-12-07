@@ -1,0 +1,1 @@
+PASS: 39 QML files parsed; qs.* imports and panel backends are verified by runtime/live checks, not lint.

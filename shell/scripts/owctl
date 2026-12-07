@@ -12,7 +12,7 @@ ow() {
         [ -n "$out" ] && echo "$out"; return 0
     fi
     # the shell is not answering: restart it and try once more
-    qs -c overwatch kill >/dev/null 2>&1; pkill -x qs 2>/dev/null; sleep 0.4
+    qs -c overwatch kill >/dev/null 2>&1; sleep 0.4
     qs -c overwatch -d >/dev/null 2>&1; sleep 1.5
     qs -c overwatch ipc call shell "$@"
 }
@@ -27,9 +27,9 @@ start_overwatch() {
     }
 }
 stop_overwatch() {
-    qs -c overwatch kill 2>/dev/null || pkill -x qs
+    qs -c overwatch kill 2>/dev/null
     systemctl --user stop hyprpolkitagent.service 2>/dev/null
-    pkill -f 'wl-paste.*cliphist'
+    # Clipboard watchers are shared session resources; never kill unrelated ones.
 }
 start_noctalia() { setsid -f noctalia >/dev/null 2>&1; }
 stop_noctalia() { pkill -x noctalia; }
@@ -92,7 +92,12 @@ else
         launcher)          ow toggle launcher ;;
         switcher)          ow toggle switcher ;;
         emoji)             ow toggle emoji ;;
-        control|settings)  ow toggle control ;;
+        control)           ow toggle control ;;
+        settings)          ow toggle settings ;;
+        overview)          ow toggle overview ;;
+        calendar)          ow toggle calendar ;;
+        recording)         ow recording "${2:-start}" ;;
+        diagnostics)       ow toggle diagnostics ;;
         notifications)     ow toggle notifications ;;
         caffeine)          ow caffeine ;;
         clipboard)         ow toggle clipboard ;;

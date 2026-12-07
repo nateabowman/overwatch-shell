@@ -1,0 +1,7 @@
+[Plymouth Theme]
+Name=MAGI Operations
+Description=Original MAGI boot progress artwork
+ModuleName=script
+[script]
+ImageDir=/usr/share/plymouth/themes/magi
+ScriptFile=/usr/share/plymouth/themes/magi/magi.script

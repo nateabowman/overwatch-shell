@@ -58,7 +58,7 @@ Row {
                 font.pixelSize: 12
             }
             HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: { Shell.fx("click"); root.go(tab.wid) } }
+            TapHandler { gesturePolicy: TapHandler.ReleaseWithinBounds; onTapped: { Shell.fx("click"); root.go(tab.wid) } }
         }
     }
     WheelHandler {
